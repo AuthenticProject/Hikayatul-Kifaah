@@ -35,8 +35,10 @@ export default function ArchivePage() {
       />
 
       {/* Deep Abyssal Cinematic Vault */}
-      <div className="bg-[#042A33] text-white min-h-[65vh]">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 py-12 space-y-10">
+      <div className="bg-[#042A33] text-white min-h-[65vh] relative overflow-hidden">
+        <div className="grain-overlay" aria-hidden="true" />
+
+        <div className="max-w-7xl mx-auto px-6 md:px-12 py-12 space-y-10 relative z-10">
           {/* Filter Bar */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/15 pb-6">
             <div className="flex gap-2 flex-wrap">
@@ -79,21 +81,24 @@ export default function ArchivePage() {
                   <Link
                     key={a.id}
                     to={`/archive/${a.slug}`}
-                    className="group block bg-[#004652]/40 border border-white/15 hover:border-[#10DFE6] transition-colors overflow-hidden"
+                    className={`group block bg-[#004652]/40 border border-white/15 hover:border-[#10DFE6] transition-all overflow-hidden ${
+                      i === 0 ? 'md:col-span-2' : ''
+                    }`}
                   >
-                    <div className="aspect-[16/9] bg-[#006071]/35 p-6 flex flex-col justify-between relative overflow-hidden">
+                    <div className={`${i === 0 ? 'aspect-[21/9]' : 'aspect-[16/9]'} bg-[#006071]/35 p-6 md:p-8 flex flex-col justify-between relative overflow-hidden`}>
                       <div
                         className="absolute inset-0 bg-cover bg-center opacity-20 group-hover:scale-105 transition-transform duration-700"
                         style={{ backgroundImage: `url('/branding/backgrounds/bg3.png')` }}
                         aria-hidden="true"
                       />
+                      <div className="grain-overlay grain-light" aria-hidden="true" />
                       <div className="relative z-10 flex items-center justify-between">
                         <span className="archive-index text-[#10DFE6]">ROLL 0{i + 1} · {a.category}</span>
                         <MapleLeafMotif variant="single" size="xs" opacity={0.65} />
                       </div>
                       <div className="relative z-10 space-y-1">
                         <span className="archive-index text-white/50">{archiveDate(a.album_date)}</span>
-                        <h3 className="font-display text-3xl text-white group-hover:text-[#10DFE6] transition-colors">
+                        <h3 className={`font-display ${i === 0 ? 'text-4xl md:text-5xl' : 'text-3xl'} text-white group-hover:text-[#10DFE6] transition-colors`}>
                           {a.title}
                         </h3>
                       </div>
