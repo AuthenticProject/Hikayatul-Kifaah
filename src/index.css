@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+/* ─── KIIFAH BRANDING PACK FONTS ─────────────────────────────────────────── */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/fonts/PlusJakartaSans-VariableFont_wght.ttf') format('truetype');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bimble';
+  src: url('/fonts/BimbleUpright-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bimble';
+  src: url('/fonts/BimbleItalic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TNanti';
+  src: url('/fonts/TNanti-Demo.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TNanti';
+  src: url('/fonts/TNanti-Demo.otf') format('opentype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'VEXA';
+  src: url('/fonts/VEXA-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'VEXA';
+  src: url('/fonts/VEXA-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'VEXA';
+  src: url('/fonts/VEXA-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@theme {
+  /* Core KIIFAH Identity */
+  --color-kifaah-teal: #006071;
+  --color-kifaah-teal-dark: #004652;
+  --color-kifaah-abyss: #042A33;
+  --color-kifaah-cyan: #10DFE6;
+  --color-kifaah-orange: #F78C28;
+  --color-kifaah-burnt: #D9681E;
+  --color-kifaah-paper: #F8F8F8;
+
+  /* Extended Editorial Palette */
+  --color-kifaah-cream: #F4EFE6;
+  --color-kifaah-aqua: #E3F5F7;
+  --color-kifaah-terracotta: #C85524;
+  --color-kifaah-ochre: #F2B84B;
+  --color-kifaah-cobalt: #13293D;
+  --color-kifaah-ink: #111D20;
+  --color-kifaah-muted: #526266;
+  --color-kifaah-rule: #DCE3E5;
+
+  /* Typographic Hierarchy */
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-editorial: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Cormorant Garamond", "Instrument Serif", Georgia, serif;
+  --font-display: "Bimble", "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-arabic: "VEXA", "Noto Naskh Arabic", serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-kifaah-paper);
+    color: var(--color-kifaah-ink);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  blockquote, .font-quote {
+    font-family: "TNanti", var(--font-editorial);
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-editorial {
+    font-family: var(--font-editorial);
+  }
+
+  .font-accent-tnanti {
+    font-family: "TNanti", var(--font-editorial);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .font-arabic {
+    font-family: var(--font-arabic);
+    direction: rtl;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #006071;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Archival metadata & coordinates */
+.archive-index {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+
+.editorial-rule {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(0, 96, 113, 0.35) 0%, rgba(220, 227, 229, 0.9) 45%, rgba(220, 227, 229, 0.25) 100%);
+}
+
+/* Film / documentary photo frame */
+.film-frame {
+  position: relative;
+  background-color: #042A33;
+  padding: 6px;
+}
+
+/* Subtle horizontal scrollbar hiding for filmstrips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes subtle-float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(2.5deg); }
+}
+
+.animate-subtle-leaf {
+  animation: subtle-float 7s ease-in-out infinite;
+}
