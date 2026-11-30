@@ -1,9 +1,9 @@
 // src/types/database.ts
 // Full TypeScript types mirroring the PostgreSQL schema.
 
-export type RoleCode = 'super_admin' | 'editor' | 'contributor' | 'member'
+export type RoleCode = 'super_admin' | 'admin' | 'editor' | 'contributor' | 'member'
 
-export type ContentStatus = 'draft' | 'scheduled' | 'published' | 'archived'
+export type ContentStatus = 'draft' | 'pending_review' | 'scheduled' | 'published' | 'archived'
 export type JournalCategory =
   | 'behind_the_scenes'
   | 'random_moments'
@@ -326,6 +326,12 @@ export interface SiteSettings {
   countdown_label?: string
   hero_message?: string
   hero_highlight?: string
+  // Homepage Editor extensions (migration 0006)
+  hero_image_media_id?: string | null
+  featured_activity_ids?: string[]
+  featured_journal_ids?: string[]
+  featured_album_ids?: string[]
+  section_order?: string[]
 }
 
 export interface AuditLog {

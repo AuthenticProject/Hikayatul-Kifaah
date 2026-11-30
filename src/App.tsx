@@ -24,6 +24,7 @@ import AdminMembers from './pages/admin/AdminMembers'
 import AdminDivisions from './pages/admin/AdminDivisions'
 import AdminMedia from './pages/admin/AdminMedia'
 import AdminSettings from './pages/admin/AdminSettings'
+import AdminAuditLog from './pages/admin/AdminAuditLog'
 import SubmitPage from './pages/SubmitPage'
 import NotFoundPage from './pages/NotFoundPage'
 import ForbiddenPage from './pages/ForbiddenPage'
@@ -51,14 +52,15 @@ export default function App() {
             <Route path="/community" element={<CommunityPage />} />
             <Route path="/legacy" element={<LegacyPage />} />
             <Route path="/submit" element={<SubmitPage />} />
-            <Route path="/admin" element={<RequireRole roles={['super_admin','editor']}><AdminPage /></RequireRole>}>
+            <Route path="/admin" element={<RequireRole roles={['super_admin', 'admin', 'editor']}><AdminPage /></RequireRole>}>
               <Route index element={<AdminOverview />} />
               <Route path="content" element={<AdminContent />} />
               <Route path="submissions" element={<AdminSubmissions />} />
               <Route path="members" element={<AdminMembers />} />
               <Route path="divisions" element={<AdminDivisions />} />
               <Route path="media" element={<AdminMedia />} />
-              <Route path="settings" element={<RequireRole roles={['super_admin']}><AdminSettings /></RequireRole>} />
+              <Route path="audit-log" element={<AdminAuditLog />} />
+              <Route path="settings" element={<RequireRole roles={['super_admin', 'admin']}><AdminSettings /></RequireRole>} />
             </Route>
           </Route>
           <Route path="*" element={<NotFoundPage />} />

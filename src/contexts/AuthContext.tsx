@@ -18,6 +18,7 @@ interface AuthContextValue {
   isDemoMode: boolean
   role: RoleCode | null
   isSuperAdmin: boolean
+  isAdmin: boolean
   isEditor: boolean
   isContributor: boolean
   isMember: boolean
@@ -141,7 +142,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const role = profile?.role_code ?? null
   const isSuperAdmin = role === 'super_admin'
-  const isEditor = role === 'editor' || isSuperAdmin
+  const isAdmin = role === 'admin' || isSuperAdmin
+  const isEditor = role === 'editor' || isAdmin
   const isContributor = role === 'contributor' || isEditor
   const isMember = !!role
   const canEdit = isEditor
@@ -157,6 +159,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isDemoMode,
       role,
       isSuperAdmin,
+      isAdmin,
       isEditor,
       isContributor,
       isMember,
