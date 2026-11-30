@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { AppShell } from '../components/layout/AppShell'
 import { EditorialHero } from '../components/editorial/EditorialHero'
-import { DEMO_MEMBERS, DEMO_DIVISIONS } from '../lib/demoData'
+import { usePeopleDirectory } from '../lib/useChronicleData'
 import type { Member } from '../types/database'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
@@ -12,15 +12,18 @@ const AVATAR_PALETTE = ['#006071', '#C85524', '#13293D', '#D9681E', '#004652', '
 export default function PeoplePage() {
   const [query, setQuery] = useState('')
   const [selectedDiv, setSelectedDiv] = useState<string>('all')
+  const [tier, setTier] = useState<'all' | 'executive' | 'cadre'>('all')
   const [previewMember, setPreviewMember] = useState<Member | null>(null)
+  const { members, divisions, loading, error } = usePeopleDirectory()
 
-  const filtered = DEMO_MEMBERS.filter(m => {
+  const filtered = members.filter(m => {
     const matchQ = !query ||
       m.full_name.toLowerCase().includes(query.toLowerCase()) ||
       m.role_title.toLowerCase().includes(query.toLowerCase()) ||
       (m.quote && m.quote.toLowerCase().includes(query.toLowerCase()))
     const matchD = selectedDiv === 'all' || m.divisions?.some(d => d.slug === selectedDiv)
-    return matchQ && matchD
+    const matchTier = tier === 'all' || (tier === 'executive' ? m.is_featured : !m.is_featured)
+    return matchQ && matchD && matchTier
   })
 
   const leadMember = filtered[0]
@@ -53,10 +56,10 @@ export default function PeoplePage() {
                       : 'bg-white border border-[#DCE3E5] text-[#526266] hover:border-[#C85524]/40'
                   }`}
                 >
-                  All Divisions ({DEMO_MEMBERS.length})
+                  All Divisions ({members.length})
                 </button>
-                {DEMO_DIVISIONS.map(d => {
-                  const count = DEMO_MEMBERS.filter(m => m.divisions?.some(dv => dv.slug === d.slug)).length
+                {divisions.map(d => {
+                  const count = members.filter(m => m.divisions?.some(dv => dv.slug === d.slug)).length
                   return (
                     <button
                       key={d.slug}
@@ -86,10 +89,42 @@ export default function PeoplePage() {
                 />
               </div>
             </div>
+
+            {/* Organizational Hierarchy Tier Filter */}
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="archive-index text-[#526266] mr-1">HIERARCHY:</span>
+              {([
+                { key: 'all', label: 'All Cadre' },
+                { key: 'executive', label: 'Executive Board' },
+                { key: 'cadre', label: 'Division Leads & Members' },
+              ] as const).map(item => (
+                <button
+                  key={item.key}
+                  onClick={() => setTier(item.key)}
+                  className={`px-3 py-1 text-[11px] archive-index transition-colors ${
+                    tier === item.key
+                      ? 'bg-[#006071] text-white'
+                      : 'bg-white/80 border border-[#DCE3E5] text-[#526266] hover:border-[#006071]'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* ─── ASYMMETRIC PERSONNEL ROSTER ─────────────────────────────────────── */}
-          {filtered.length === 0 ? (
+          {error ? (
+            <div className="p-6 bg-red-50 border border-red-200 text-red-800 text-sm">
+              Failed to load committee directory: {error}
+            </div>
+          ) : loading ? (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[1, 2, 3].map(n => (
+                <div key={n} className="h-64 bg-white border border-[#DCE3E5] animate-shimmer" />
+              ))}
+            </div>
+          ) : filtered.length === 0 ? (
             <div className="text-center py-20 border border-[#DCE3E5] bg-white">
               <p className="font-display text-2xl text-[#111D20]">No committee members found</p>
               <p className="text-xs text-[#526266] mt-1">Try resetting the filter or search query.</p>
