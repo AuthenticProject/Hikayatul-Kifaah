@@ -187,18 +187,20 @@ export default function DashboardPage() {
 
                 {/* Visual panel */}
                 <div className="aspect-[4/3] relative overflow-hidden p-6 flex flex-col justify-between">
-                  <div
-                    className="absolute inset-0 bg-cover bg-center opacity-20 mix-blend-luminosity"
-                    style={{ backgroundImage: `url('/branding/backgrounds/bg2.png')` }}
-                    aria-hidden="true"
+                  <img
+                    src="/images/01-committee-gathering.jpg"
+                    alt="KIIFAH committee gathering"
+                    className="absolute inset-0 w-full h-full object-cover opacity-75"
+                    loading="eager"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#042A33] via-[#042A33]/40 to-[#042A33]/30" aria-hidden="true" />
                   <div className="relative z-10 flex justify-between items-start">
-                    <span className="archive-index text-white/50">KIIFAH · 2026–2027</span>
-                    <MapleLeafMotif variant="single" size="sm" opacity={0.7} />
+                    <span className="archive-index text-white/80">KIIFAH · 2026–2027</span>
+                    <MapleLeafMotif variant="single" size="sm" opacity={0.85} />
                   </div>
                   <div className="relative z-10 space-y-1">
                     <p className="font-arabic text-3xl text-[#10DFE6]">حِكَايَةُ كِفَاحٍ</p>
-                    <p className="text-xs text-white/60">{st.hero_message || 'The story is still being written.'}</p>
+                    <p className="text-xs text-white/85">{st.hero_message || 'The story is still being written.'}</p>
                   </div>
                 </div>
 
@@ -433,6 +435,17 @@ export default function DashboardPage() {
                     </Link>
                   </h3>
 
+                  {leadStory.cover_media?.signed_url && (
+                    <div className="aspect-[16/9] overflow-hidden border border-[#111D20]/10">
+                      <img
+                        src={leadStory.cover_media.signed_url}
+                        alt={leadStory.cover_media.alt_text || leadStory.title}
+                        className="w-full h-full object-cover"
+                        loading="lazy"
+                      />
+                    </div>
+                  )}
+
                   {/* Drop cap excerpt */}
                   <p className="text-[#526266] text-base leading-relaxed
                     [&::first-letter]:font-display [&::first-letter]:text-5xl [&::first-letter]:float-left
@@ -564,13 +577,22 @@ export default function DashboardPage() {
                       />
 
                       <div className="flex items-start justify-between gap-4">
-                        {/* Avatar initial */}
-                        <div
-                          className="w-20 h-20 flex items-center justify-center font-display text-4xl text-white shrink-0"
-                          style={{ backgroundColor: MEMBER_COLORS[spotlightMemberIdx % MEMBER_COLORS.length] }}
-                        >
-                          {spotlightMember.full_name.replace('[DEMO] ', '')[0]}
-                        </div>
+                        {/* Portrait or Avatar initial */}
+                        {spotlightMember.portrait_media?.signed_url ? (
+                          <img
+                            src={spotlightMember.portrait_media.signed_url}
+                            alt={spotlightMember.full_name}
+                            className="w-20 h-20 object-cover object-top border border-[#006071]/20 shrink-0"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div
+                            className="w-20 h-20 flex items-center justify-center font-display text-4xl text-white shrink-0"
+                            style={{ backgroundColor: MEMBER_COLORS[spotlightMemberIdx % MEMBER_COLORS.length] }}
+                          >
+                            {spotlightMember.full_name.replace('[DEMO] ', '')[0]}
+                          </div>
+                        )}
                         <div className="text-right">
                           {spotlightMember.arabic_name && (
                             <p className="font-arabic text-2xl text-[#006071]">{spotlightMember.arabic_name}</p>
@@ -640,11 +662,13 @@ export default function DashboardPage() {
                   className="snap-start shrink-0 w-[82vw] sm:w-[400px] group border border-white/12 hover:border-[#10DFE6]/60 transition-all p-4 space-y-4 bg-[#004652]/40 hover:bg-[#004652]/60"
                 >
                   <div className="aspect-[16/10] relative overflow-hidden">
-                    <div
-                      className="absolute inset-0 bg-cover bg-center opacity-20 group-hover:scale-105 transition-transform duration-700"
-                      style={{ backgroundImage: `url('/branding/backgrounds/bg3.png')` }}
-                      aria-hidden="true"
+                    <img
+                      src={alb.cover_media?.signed_url || '/images/02-team-working.jpg'}
+                      alt={alb.cover_media?.alt_text || alb.title}
+                      className="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:scale-105 group-hover:opacity-75 transition-all duration-700"
+                      loading="lazy"
                     />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#042A33] via-[#042A33]/35 to-transparent" aria-hidden="true" />
                     {/* Film grain overlay */}
                     <div className="grain-overlay grain-light" aria-hidden="true" />
                     <div className="relative z-10 p-5 h-full flex flex-col justify-between">

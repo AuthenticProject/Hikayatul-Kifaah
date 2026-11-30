@@ -99,12 +99,13 @@ export default function LegacyPage() {
             <section>
               <h2 className="font-display text-3xl text-[#111D20] mb-4">Final Group Photograph</h2>
               <div className="aspect-video bg-[#042A33] border border-[#DCE3E5] flex items-center justify-center relative overflow-hidden">
-                <div
-                  className="absolute inset-0 opacity-10"
-                  style={{ backgroundImage: "url('/branding/backgrounds/bg2.png')", backgroundSize: 'cover' }}
-                  aria-hidden="true"
+                <img
+                  src="/images/08-empty-venue.jpg"
+                  alt="Empty auditorium awaiting the final gathering"
+                  className="absolute inset-0 w-full h-full object-cover opacity-40"
+                  loading="lazy"
                 />
-                <p className="font-quote text-xl text-white/50 italic relative z-10">The final group photograph will appear here.</p>
+                <p className="font-quote text-xl text-white/80 italic relative z-10">The final group photograph will appear here.</p>
               </div>
             </section>
 
@@ -112,8 +113,14 @@ export default function LegacyPage() {
 
             <section>
               <h2 className="font-display text-3xl text-[#111D20] mb-4">Recap Video</h2>
-              <div className="aspect-video bg-[#111D20] flex items-center justify-center">
-                <p className="font-quote text-xl text-white/50 italic">The committee recap video will be embedded here.</p>
+              <div className="aspect-video bg-[#111D20] flex items-center justify-center relative overflow-hidden">
+                <img
+                  src="/images/09-stage-preparation.jpg"
+                  alt="Stage lighting preparation"
+                  className="absolute inset-0 w-full h-full object-cover opacity-35"
+                  loading="lazy"
+                />
+                <p className="font-quote text-xl text-white/80 italic relative z-10">The committee recap video will be embedded here.</p>
               </div>
             </section>
 

@@ -86,11 +86,13 @@ export default function ArchivePage() {
                     }`}
                   >
                     <div className={`${i === 0 ? 'aspect-[21/9]' : 'aspect-[16/9]'} bg-[#006071]/35 p-6 md:p-8 flex flex-col justify-between relative overflow-hidden`}>
-                      <div
-                        className="absolute inset-0 bg-cover bg-center opacity-20 group-hover:scale-105 transition-transform duration-700"
-                        style={{ backgroundImage: `url('/branding/backgrounds/bg3.png')` }}
-                        aria-hidden="true"
+                      <img
+                        src={a.cover_media?.signed_url || '/images/02-team-working.jpg'}
+                        alt={a.cover_media?.alt_text || a.title}
+                        className="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:scale-105 group-hover:opacity-75 transition-all duration-700"
+                        loading="lazy"
                       />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#042A33] via-[#042A33]/35 to-transparent" aria-hidden="true" />
                       <div className="grain-overlay grain-light" aria-hidden="true" />
                       <div className="relative z-10 flex items-center justify-between">
                         <span className="archive-index text-[#10DFE6]">ROLL 0{i + 1} · {a.category}</span>

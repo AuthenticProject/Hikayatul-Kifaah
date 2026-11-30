@@ -112,12 +112,21 @@ export default function PeoplePage() {
                       </div>
 
                       <div className="flex items-center gap-5">
-                        <div
-                          className="w-24 h-24 text-white flex items-center justify-center font-display text-4xl shrink-0"
-                          style={{ backgroundColor: AVATAR_PALETTE[0] }}
-                        >
-                          {leadMember.full_name.replace('[DEMO] ', '')[0]}
-                        </div>
+                        {leadMember.portrait_media?.signed_url ? (
+                          <img
+                            src={leadMember.portrait_media.signed_url}
+                            alt={leadMember.full_name}
+                            className="w-24 h-24 object-cover object-top border border-[#111D20]/15 shrink-0"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div
+                            className="w-24 h-24 text-white flex items-center justify-center font-display text-4xl shrink-0"
+                            style={{ backgroundColor: AVATAR_PALETTE[0] }}
+                          >
+                            {leadMember.full_name.replace('[DEMO] ', '')[0]}
+                          </div>
+                        )}
                         <div className="space-y-1">
                           <h3 className="font-display text-3xl md:text-4xl text-[#111D20] leading-tight">
                             <Link to={`/people/${leadMember.id}`} className="hover:text-[#C85524] transition-colors">

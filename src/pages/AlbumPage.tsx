@@ -7,9 +7,31 @@ import { MediaLightbox } from '../components/editorial/MediaLightbox'
 import { MapleLeafMotif } from '../components/editorial/MapleLeafMotif'
 import { DEMO_ALBUMS } from '../lib/demoData'
 import { formatDate } from '../lib/utils'
-import { ArrowLeft, Image as ImageIcon } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import NotFoundPage from './NotFoundPage'
-import type { ContentMedia } from '../types/database'
+import type { ContentMedia, MediaAsset } from '../types/database'
+
+function frameAsset(id: string, url: string, alt_text: string, caption: string): MediaAsset {
+  return {
+    id,
+    bucket_name: 'activity-media',
+    storage_path: url,
+    file_name: url.split('/').pop() || 'frame.jpg',
+    mime_type: 'image/jpeg',
+    file_size_bytes: 0,
+    media_type: 'image',
+    width: null,
+    height: null,
+    duration_seconds: null,
+    alt_text,
+    caption,
+    uploaded_by: null,
+    is_published: true,
+    created_at: '',
+    updated_at: '',
+    signed_url: url,
+  }
+}
 
 export default function AlbumPage() {
   const { album } = useParams<{ album: string }>()
@@ -25,36 +47,70 @@ export default function AlbumPage() {
       content_type: 'album',
       content_id: item.id,
       media_id: 'm1',
-      caption: 'Briefing session notes and discussion',
+      caption: 'Evening committee briefing in the campus auditorium',
       sort_order: 1,
       created_at: '',
+      media: frameAsset('m1', '/images/01-committee-gathering.jpg', 'Evening committee briefing', 'Evening committee briefing in the campus auditorium'),
     },
     {
       id: 'med-02',
       content_type: 'album',
       content_id: item.id,
       media_id: 'm2',
-      caption: 'Committee members assembling documentation',
+      caption: 'Late-night logistics and rundown coordination',
       sort_order: 2,
       created_at: '',
+      media: frameAsset('m2', '/images/02-team-working.jpg', 'Late-night logistics session', 'Late-night logistics and rundown coordination'),
     },
     {
       id: 'med-03',
       content_type: 'album',
       content_id: item.id,
       media_id: 'm3',
-      caption: 'Quiet focus during break intervals',
+      caption: 'Division coordination meeting in natural window light',
       sort_order: 3,
       created_at: '',
+      media: frameAsset('m3', '/images/03-documentary-meeting.jpg', 'Division coordination meeting', 'Division coordination meeting in natural window light'),
     },
     {
       id: 'med-04',
       content_type: 'album',
       content_id: item.id,
       media_id: 'm4',
-      caption: 'Field crew coordinating equipment',
+      caption: 'Field crew rigging cables and tripods before doors open',
       sort_order: 4,
       created_at: '',
+      media: frameAsset('m4', '/images/04-bts-preparation.jpg', 'Behind-the-scenes hall preparation', 'Field crew rigging cables and tripods before doors open'),
+    },
+    {
+      id: 'med-05',
+      content_type: 'album',
+      content_id: item.id,
+      media_id: 'm5',
+      caption: 'Spontaneous laughter between afternoon sessions',
+      sort_order: 5,
+      created_at: '',
+      media: frameAsset('m5', '/images/06-candid-laughter.jpg', 'Candid laughter among committee members', 'Spontaneous laughter between afternoon sessions'),
+    },
+    {
+      id: 'med-06',
+      content_type: 'album',
+      content_id: item.id,
+      media_id: 'm6',
+      caption: 'Empty auditorium in quiet stillness before the event',
+      sort_order: 6,
+      created_at: '',
+      media: frameAsset('m6', '/images/08-empty-venue.jpg', 'Empty auditorium before the event', 'Empty auditorium in quiet stillness before the event'),
+    },
+    {
+      id: 'med-07',
+      content_type: 'album',
+      content_id: item.id,
+      media_id: 'm7',
+      caption: 'Soundcheck and stage spotlight calibration',
+      sort_order: 7,
+      created_at: '',
+      media: frameAsset('m7', '/images/09-stage-preparation.jpg', 'Dramatic stage preparation', 'Soundcheck and stage spotlight calibration'),
     },
   ]
 
@@ -110,17 +166,22 @@ export default function AlbumPage() {
                 onClick={() => setLightboxIndex(idx)}
                 className="group cursor-pointer bg-white border border-[#DCE3E5] p-3 space-y-3 hover:border-[#006071] transition-all"
               >
-                {/* Simulated Film Frame */}
-                <div className="film-frame aspect-[4/3] flex flex-col justify-between p-4 text-white bg-[#004652] relative overflow-hidden">
-                  <div className="flex justify-between items-start text-[9px] archive-index text-white/50">
+                {/* Archival Film Frame */}
+                <div className="film-frame aspect-[4/3] flex flex-col justify-between p-4 text-white bg-[#042A33] relative overflow-hidden">
+                  {med.media?.signed_url && (
+                    <img
+                      src={med.media.signed_url}
+                      alt={med.media.alt_text || med.caption}
+                      className="absolute inset-0 w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#042A33]/85 via-transparent to-[#042A33]/40" aria-hidden="true" />
+                  <div className="relative z-10 flex justify-between items-start text-[9px] archive-index text-white/80">
                     <span>FRAME 0{idx + 1}</span>
-                    <MapleLeafMotif variant="single" size="xs" opacity={0.5} />
+                    <MapleLeafMotif variant="single" size="xs" opacity={0.75} />
                   </div>
-                  <div className="text-center">
-                    <ImageIcon size={24} className="mx-auto text-[#10DFE6]/80 mb-1" />
-                    <span className="text-[10px] text-white/60">35mm Archival Capture</span>
-                  </div>
-                  <span className="text-[9px] archive-index text-[#10DFE6]">EXP 2026/27</span>
+                  <span className="relative z-10 text-[9px] archive-index text-[#10DFE6]">EXP 2026/27</span>
                 </div>
 
                 <div className="space-y-1 text-xs">

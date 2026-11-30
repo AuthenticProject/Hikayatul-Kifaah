@@ -5,9 +5,31 @@
 
 import type {
   Profile, SiteSettings, Activity, JournalEntry,
-  Member, Division, Album, TimelineEvent
+  Member, Division, Album, TimelineEvent, MediaAsset
 } from '../types/database'
 import type { SectionVisibility, CommitteeStage } from './chronicle'
+
+function demoMedia(id: string, path: string, alt_text: string, caption = ''): MediaAsset {
+  return {
+    id,
+    bucket_name: 'journal-media',
+    storage_path: path,
+    file_name: path.split('/').pop() || 'photo.jpg',
+    mime_type: 'image/jpeg',
+    file_size_bytes: 0,
+    media_type: 'image',
+    width: null,
+    height: null,
+    duration_seconds: null,
+    alt_text,
+    caption,
+    uploaded_by: null,
+    is_published: true,
+    created_at: '',
+    updated_at: '',
+    signed_url: path,
+  }
+}
 
 // ─── Auth / Settings ────────────────────────────────────────────────────────
 
@@ -71,7 +93,9 @@ export const DEMO_MEMBERS: Member[] = [
     arabic_name: 'أحمد', role_title: 'Chairperson',
     bio: 'Demo placeholder member. Real member information will be added by the editor.',
     quote: 'Every struggle leaves a mark.',
-    portrait_media_id: null, is_featured: true, is_active: true, sort_order: 1,
+    portrait_media_id: 'med-mbr-01',
+    portrait_media: demoMedia('med-mbr-01', '/images/05-editorial-portrait.jpg', 'Editorial portrait of committee chairperson'),
+    is_featured: true, is_active: true, sort_order: 1,
     created_at: '', updated_at: '', divisions: [DEMO_DIVISIONS[0]],
   },
   {
@@ -120,7 +144,9 @@ The first formal gathering of the KIIFAH committee. Roles were announced, divisi
     status: 'published',
     scheduled_for: null,
     published_at: '2026-10-06T00:00:00Z',
-    cover_media_id: null, author_id: null, created_at: '', updated_at: '',
+    cover_media_id: 'med-act-01',
+    cover_media: demoMedia('med-act-01', '/images/01-committee-gathering.jpg', 'Committee orientation gathering in campus auditorium'),
+    author_id: null, created_at: '', updated_at: '',
     reaction_counts: { like: 8, support: 5, inspiring: 3 },
     my_reactions: [],
   },
@@ -140,7 +166,9 @@ The community programme is currently underway. Media documentation is being coll
     status: 'published',
     scheduled_for: null,
     published_at: '2026-11-15T12:00:00Z',
-    cover_media_id: null, author_id: null, created_at: '', updated_at: '',
+    cover_media_id: 'med-act-02',
+    cover_media: demoMedia('med-act-02', '/images/03-documentary-meeting.jpg', 'Community programme coordination meeting'),
+    author_id: null, created_at: '', updated_at: '',
     reaction_counts: { like: 4, support: 6, inspiring: 2 },
     my_reactions: ['like'],
   },
@@ -160,7 +188,9 @@ Details and documentation for this upcoming event will be published after it tak
     status: 'draft', // not yet published
     scheduled_for: null,
     published_at: null,
-    cover_media_id: null, author_id: null, created_at: '', updated_at: '',
+    cover_media_id: 'med-act-03',
+    cover_media: demoMedia('med-act-03', '/images/09-stage-preparation.jpg', 'Dramatic stage lighting preparation ahead of appreciation night'),
+    author_id: null, created_at: '', updated_at: '',
     reaction_counts: { like: 0, support: 0, inspiring: 0 },
     my_reactions: [],
   },
@@ -190,7 +220,9 @@ The chairs scraped across the floor as divisions arranged themselves. Names were
     status: 'published',
     scheduled_for: null,
     published_at: '2026-10-09T00:00:00Z',
-    cover_media_id: null, author_id: null, is_featured: true,
+    cover_media_id: 'med-jnl-01',
+    cover_media: demoMedia('med-jnl-01', '/images/04-bts-preparation.jpg', 'Behind-the-scenes hall preparation during orientation week'),
+    author_id: null, is_featured: true,
     created_at: '', updated_at: '',
     reaction_counts: { like: 12, support: 7, inspiring: 9 },
     my_reactions: [],
@@ -215,7 +247,9 @@ These are the frames we keep.
     status: 'published',
     scheduled_for: null,
     published_at: '2026-10-26T00:00:00Z',
-    cover_media_id: null, author_id: null, is_featured: false,
+    cover_media_id: 'med-jnl-02',
+    cover_media: demoMedia('med-jnl-02', '/images/06-candid-laughter.jpg', 'Candid laughter among committee members during a break'),
+    author_id: null, is_featured: false,
     created_at: '', updated_at: '',
     reaction_counts: { like: 18, support: 9, inspiring: 14 },
     my_reactions: ['inspiring'],
@@ -235,7 +269,9 @@ These are the frames we keep.
     status: 'draft', // not published yet
     scheduled_for: null,
     published_at: null,
-    cover_media_id: null, author_id: null, is_featured: false,
+    cover_media_id: 'med-jnl-02',
+    cover_media: demoMedia('med-jnl-02', '/images/06-candid-laughter.jpg', 'Candid laughter among committee members during a break'),
+    author_id: null, is_featured: false,
     created_at: '', updated_at: '',
     reaction_counts: { like: 0, support: 0, inspiring: 0 },
     my_reactions: [],
@@ -254,7 +290,8 @@ export const DEMO_ALBUMS: Album[] = [
     description: 'Photographs from the opening gathering. Documentation submitted by the media team.',
     category: 'formal',
     album_date: '2026-10-05',
-    cover_media_id: null,
+    cover_media_id: 'med-alb-01',
+    cover_media: demoMedia('med-alb-01', '/images/01-committee-gathering.jpg', 'Orientation day committee gathering'),
     status: 'published',
     sort_order: 1,
     created_by: null, created_at: '', updated_at: '',
@@ -268,7 +305,8 @@ export const DEMO_ALBUMS: Album[] = [
     description: 'Candid photographs from October. More being added as submissions are reviewed.',
     category: 'candid',
     album_date: '2026-10-31',
-    cover_media_id: null,
+    cover_media_id: 'med-alb-02',
+    cover_media: demoMedia('med-alb-02', '/images/06-candid-laughter.jpg', 'October candid committee moments'),
     status: 'published',
     sort_order: 2,
     created_by: null, created_at: '', updated_at: '',

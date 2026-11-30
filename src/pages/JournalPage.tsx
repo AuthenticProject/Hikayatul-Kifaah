@@ -113,11 +113,20 @@ export default function JournalPage() {
                       <ArrowUpRight size={14} />
                     </Link>
                   </div>
-                  <div className="lg:col-span-5 bg-[#042A33] text-white p-8 aspect-[4/3] flex flex-col justify-between">
-                    <span className="archive-index text-[#10DFE6]">FIELD EDITION</span>
-                    <div>
-                      <p className="font-display text-2xl italic text-white/90">“{lead.excerpt}”</p>
-                      <p className="archive-index text-white/50 mt-3">{formatDate(lead.entry_date)}</p>
+                  <div className="lg:col-span-5 bg-[#042A33] text-white p-8 aspect-[4/3] flex flex-col justify-between relative overflow-hidden">
+                    {lead.cover_media?.signed_url && (
+                      <img
+                        src={lead.cover_media.signed_url}
+                        alt={lead.cover_media.alt_text || lead.title}
+                        className="absolute inset-0 w-full h-full object-cover opacity-55"
+                        loading="eager"
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#042A33] via-[#042A33]/45 to-[#042A33]/30" aria-hidden="true" />
+                    <span className="relative z-10 archive-index text-[#10DFE6]">FIELD EDITION</span>
+                    <div className="relative z-10">
+                      <p className="font-quote text-2xl italic text-white/95">“{lead.excerpt}”</p>
+                      <p className="archive-index text-white/65 mt-3">{formatDate(lead.entry_date)}</p>
                     </div>
                   </div>
                 </article>

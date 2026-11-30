@@ -25,6 +25,7 @@ export default function JournalEntryPage() {
         title={entry.title}
         badge={`KIIFAH Journal · ${categoryLabel(entry.category)}`}
         archiveIndex="05 — JOURNAL DISPATCH"
+        coverUrl={entry.cover_media?.signed_url}
         subtitle={entry.excerpt}
         date={formatDate(entry.entry_date)}
         accentColor="#F78C28"
