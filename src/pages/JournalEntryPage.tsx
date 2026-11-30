@@ -3,6 +3,7 @@ import { AppShell } from '../components/layout/AppShell'
 import { EditorialHero } from '../components/editorial/EditorialHero'
 import { ReactionBar } from '../components/editorial/ReactionBar'
 import { ReadingProgressBar } from '../components/ui/ReadingProgressBar'
+import { SafeMarkdown } from '../components/editorial/SafeMarkdown'
 import { DEMO_JOURNAL_ENTRIES } from '../lib/demoData'
 import { categoryLabel, formatDate, archiveDate } from '../lib/utils'
 import { ArrowLeft, ArrowRight, Clock, Tag } from 'lucide-react'
@@ -66,31 +67,9 @@ export default function JournalEntryPage() {
             </blockquote>
           )}
 
-          {/* Rich Narrative Body */}
+          {/* Rich Narrative Body (XSS-safe React renderer) */}
           <article className="prose prose-slate max-w-none text-[#526266] leading-relaxed text-base space-y-6 bg-white border border-[#DCE3E5] p-8 md:p-12">
-            <div
-              className="space-y-4 [&>p:first-of-type::first-letter]:font-display [&>p:first-of-type::first-letter]:text-5xl [&>p:first-of-type::first-letter]:float-left [&>p:first-of-type::first-letter]:mr-2.5 [&>p:first-of-type::first-letter]:leading-none [&>p:first-of-type::first-letter]:text-[#C85524]"
-              dangerouslySetInnerHTML={{
-                __html: entry.body_markdown
-                  .split('\n')
-                  .map(line => {
-                    if (line.startsWith('## ')) {
-                      return `<h2 class="font-display text-3xl text-[#111D20] mt-8 mb-4 border-b border-[#DCE3E5] pb-2">${line.replace('## ', '')}</h2>`
-                    }
-                    if (line.startsWith('> [!NOTE]')) {
-                      return `<div class="p-4 bg-teal-50 border-l-2 border-[#006071] text-xs text-[#006071] my-4">${line.replace('> [!NOTE]', '')}</div>`
-                    }
-                    if (line.startsWith('> ')) {
-                      return `<blockquote class="font-quote text-xl border-l-2 border-[#10DFE6] pl-4 italic text-[#111D20] my-4">${line.replace('> ', '')}</blockquote>`
-                    }
-                    if (line.trim().length > 0) {
-                      return `<p class="leading-relaxed">${line}</p>`
-                    }
-                    return ''
-                  })
-                  .join(''),
-              }}
-            />
+            <SafeMarkdown content={entry.body_markdown} />
           </article>
 
           {/* Tags */}

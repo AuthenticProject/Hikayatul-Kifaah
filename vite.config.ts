@@ -10,6 +10,7 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (id.includes('framer-motion')) return 'motion'
+          if (id.includes('gsap') || id.includes('lenis')) return 'scroll-fx'
           if (id.includes('@supabase')) return 'supabase'
           if (id.includes('node_modules')) return 'vendor'
         },

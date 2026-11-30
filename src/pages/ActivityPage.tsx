@@ -2,6 +2,7 @@ import { useParams, Link } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
 import { EditorialHero } from '../components/editorial/EditorialHero'
 import { ReactionBar } from '../components/editorial/ReactionBar'
+import { SafeMarkdown } from '../components/editorial/SafeMarkdown'
 import { DEMO_ACTIVITIES } from '../lib/demoData'
 import { formatDate } from '../lib/utils'
 import { MapPin, Calendar, ArrowLeft, CheckCircle2 } from 'lucide-react'
@@ -64,26 +65,7 @@ export default function ActivityPage() {
             “{activity.summary}”
           </blockquote>
 
-          <div
-            className="space-y-4"
-            dangerouslySetInnerHTML={{
-              __html: activity.body_markdown
-                .split('\n')
-                .map(line => {
-                  if (line.startsWith('## ')) {
-                    return `<h2 class="font-display text-3xl text-[#111D20] mt-8 mb-4">${line.replace('## ', '')}</h2>`
-                  }
-                  if (line.startsWith('> [!NOTE]')) {
-                    return `<div class="p-4 bg-teal-50 border-l-2 border-[#006071] text-xs text-[#006071] my-4">${line.replace('> [!NOTE]', '')}</div>`
-                  }
-                  if (line.trim().length > 0) {
-                    return `<p class="leading-relaxed">${line}</p>`
-                  }
-                  return ''
-                })
-                .join(''),
-            }}
-          />
+          <SafeMarkdown content={activity.body_markdown} />
         </article>
 
         {/* Reactions Section */}

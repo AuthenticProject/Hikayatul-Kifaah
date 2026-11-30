@@ -192,6 +192,8 @@ export default function DashboardPage() {
                     alt="KIIFAH committee gathering"
                     className="absolute inset-0 w-full h-full object-cover opacity-75"
                     loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#042A33] via-[#042A33]/40 to-[#042A33]/30" aria-hidden="true" />
                   <div className="relative z-10 flex justify-between items-start">

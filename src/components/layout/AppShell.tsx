@@ -15,6 +15,20 @@ const PRELOADER_KEY = 'kifaah_preloader_shown'
 export function AppShell({ children }: Props) {
   const { isDemoMode, settings } = useAuth()
   const archiveMode = settings?.archive_mode ?? false
+  const [isOffline, setIsOffline] = useState(() =>
+    typeof navigator !== 'undefined' ? !navigator.onLine : false
+  )
+
+  useEffect(() => {
+    const goOffline = () => setIsOffline(true)
+    const goOnline = () => setIsOffline(false)
+    window.addEventListener('offline', goOffline)
+    window.addEventListener('online', goOnline)
+    return () => {
+      window.removeEventListener('offline', goOffline)
+      window.removeEventListener('online', goOnline)
+    }
+  }, [])
   const [preloaderDone, setPreloaderDone] = useState(() => {
     // Show preloader once per session
     if (typeof window === 'undefined') return true
@@ -78,6 +92,11 @@ export function AppShell({ children }: Props) {
       )}
 
       <div className="min-h-screen flex flex-col">
+        {isOffline && (
+          <div role="status" className="bg-[#111D20] text-[#F2B84B] text-center text-xs py-1.5 px-4 tracking-wide">
+            You appear to be offline. Changes will not sync until connection is restored.
+          </div>
+        )}
         {isDemoMode && <DemoBanner />}
         {archiveMode && (
           <div className="bg-[#D9681E] text-white text-center text-xs py-1.5 px-4 tracking-widest uppercase font-medium">
