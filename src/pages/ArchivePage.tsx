@@ -1,135 +1,280 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { AppShell } from '../components/layout/AppShell'
-import { EditorialHero } from '../components/editorial/EditorialHero'
+import { MediaLightbox } from '../components/editorial/MediaLightbox'
 import { SectionPlaceholder } from '../components/editorial/SectionPlaceholder'
-import { ChronicleStatus } from '../components/editorial/ChronicleStatus'
-import { MapleLeafMotif } from '../components/editorial/MapleLeafMotif'
 import { useAuth } from '../contexts/AuthContext'
 import { DEFAULT_SECTION_VISIBILITY } from '../lib/chronicle'
-import { Link } from 'react-router-dom'
 import { DEMO_ALBUMS } from '../lib/demoData'
-import { archiveDate, formatDate } from '../lib/utils'
-import { ArrowUpRight, Search } from 'lucide-react'
+import { archiveDate } from '../lib/utils'
+import type { ContentMedia } from '../types/database'
+import { ArrowUpRight, Camera, Expand, Film } from 'lucide-react'
+
+interface MemoryFrame {
+  id: string
+  src: string
+  title: string
+  category: 'Behind the Scenes' | 'Random Moments' | 'Unforgettable Days' | 'Funny Moments' | 'The Little Things'
+  aspect: string
+  span: string
+  caption: string
+}
+
+const MEMORY_FRAMES: MemoryFrame[] = [
+  {
+    id: 'mem-01',
+    src: '/images/01-committee-gathering.jpg',
+    title: 'All Together',
+    category: 'Unforgettable Days',
+    aspect: 'aspect-[16/10]',
+    span: 'md:col-span-8',
+    caption: 'The full committee gathered in one frame before the main event.',
+  },
+  {
+    id: 'mem-02',
+    src: '/images/05-editorial-portrait.jpg',
+    title: 'Quiet Focus',
+    category: 'The Little Things',
+    aspect: 'aspect-[3/4]',
+    span: 'md:col-span-4',
+    caption: 'A pause between briefings — eyes on the details.',
+  },
+  {
+    id: 'mem-03',
+    src: '/images/04-bts-preparation.jpg',
+    title: 'Late Night Setup',
+    category: 'Behind the Scenes',
+    aspect: 'aspect-[4/3]',
+    span: 'md:col-span-5',
+    caption: 'Cables, stage markers, and last-minute adjustments past midnight.',
+  },
+  {
+    id: 'mem-04',
+    src: '/images/06-candid-laughter.jpg',
+    title: 'Unscripted Joy',
+    category: 'Funny Moments',
+    aspect: 'aspect-[16/10]',
+    span: 'md:col-span-7',
+    caption: 'When exhaustion turns into laughter nobody could have planned.',
+  },
+  {
+    id: 'mem-05',
+    src: '/images/02-team-working.jpg',
+    title: 'Hands at Work',
+    category: 'Random Moments',
+    aspect: 'aspect-[4/3]',
+    span: 'md:col-span-4',
+    caption: 'Moving chairs, checking lists, and keeping everything flowing.',
+  },
+  {
+    id: 'mem-06',
+    src: '/images/09-stage-preparation.jpg',
+    title: 'Lights Up',
+    category: 'Behind the Scenes',
+    aspect: 'aspect-[16/10]',
+    span: 'md:col-span-4',
+    caption: 'Testing the stage atmosphere hours before guests arrive.',
+  },
+  {
+    id: 'mem-07',
+    src: '/images/03-documentary-meeting.jpg',
+    title: 'Roundtable',
+    category: 'The Little Things',
+    aspect: 'aspect-[4/3]',
+    span: 'md:col-span-4',
+    caption: 'Notebooks open, coffee cold, ideas still sharpening.',
+  },
+  {
+    id: 'mem-08',
+    src: '/images/08-empty-venue.jpg',
+    title: 'Calm Before',
+    category: 'Unforgettable Days',
+    aspect: 'aspect-[21/9]',
+    span: 'md:col-span-12',
+    caption: 'The empty hall right before the doors swung open.',
+  },
+]
+
+const CATEGORIES = [
+  'All',
+  'Behind the Scenes',
+  'Random Moments',
+  'Unforgettable Days',
+  'Funny Moments',
+  'The Little Things',
+] as const
 
 export default function ArchivePage() {
   const { settings } = useAuth()
   const avail = settings?.section_visibility?.archive ?? DEFAULT_SECTION_VISIBILITY.archive
-  const [catFilter, setCatFilter] = useState('all')
-  const [query, setQuery] = useState('')
+  const [category, setCategory] = useState<(typeof CATEGORIES)[number]>('All')
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null)
 
-  const categories = ['all', ...Array.from(new Set(DEMO_ALBUMS.map(a => a.category)))]
-  const filtered = DEMO_ALBUMS.filter(a => {
-    const matchCat = catFilter === 'all' || a.category === catFilter
-    const matchQ = !query || a.title.toLowerCase().includes(query.toLowerCase()) || a.description.toLowerCase().includes(query.toLowerCase())
-    return matchCat && matchQ
-  })
+  const filteredFrames = useMemo(
+    () => (category === 'All' ? MEMORY_FRAMES : MEMORY_FRAMES.filter(f => f.category === category)),
+    [category],
+  )
+
+  const lightboxItems: ContentMedia[] = useMemo(
+    () =>
+      filteredFrames.map((f, idx) => ({
+        id: f.id,
+        content_type: 'album',
+        content_id: 'archive-wall',
+        media_id: f.id,
+        caption: `${f.title} — ${f.caption}`,
+        sort_order: idx,
+        created_at: '2026-10-15T00:00:00Z',
+        media: {
+          id: f.id,
+          bucket_name: 'activity-media',
+          storage_path: f.src,
+          file_name: f.title,
+          mime_type: 'image/jpeg',
+          media_type: 'image',
+          size_bytes: null,
+          file_size_bytes: 0,
+          width: null,
+          height: null,
+          duration_seconds: null,
+          alt_text: f.title,
+          caption: f.caption,
+          is_published: true,
+          uploaded_by: null,
+          created_at: '2026-10-15T00:00:00Z',
+          updated_at: '2026-10-15T00:00:00Z',
+          signed_url: f.src,
+        },
+      })),
+    [filteredFrames],
+  )
 
   return (
     <AppShell>
-      <EditorialHero
-        title="Visual Archive"
-        arabicTitle="الأرشيف البصري"
-        badge="KIIFAH · Private Documentary Vault"
-        archiveIndex="06 — ARCHIVE"
-        subtitle="Curated photo rolls and video records, protected by private signed-URL delivery."
-      />
-
-      {/* Deep Abyssal Cinematic Vault */}
-      <div className="bg-[#042A33] text-white min-h-[65vh] relative overflow-hidden">
+      <section className="bg-[#042A33] text-white min-h-screen relative overflow-hidden">
         <div className="grain-overlay" aria-hidden="true" />
 
-        <div className="max-w-7xl mx-auto px-6 md:px-12 py-12 space-y-10 relative z-10">
-          {/* Filter Bar */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/15 pb-6">
-            <div className="flex gap-2 flex-wrap">
-              {categories.map(c => (
-                <button
-                  key={c}
-                  onClick={() => setCatFilter(c)}
-                  className={`px-3 py-1.5 text-xs archive-index transition-colors ${
-                    catFilter === c
-                      ? 'bg-[#10DFE6] text-[#042A33] font-bold'
-                      : 'border border-white/20 text-white/75 hover:border-[#10DFE6]'
-                  }`}
-                >
-                  {c === 'all' ? 'All Rolls' : c}
-                </button>
-              ))}
+        <div className="max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-16 relative z-10 space-y-12">
+          {/* Visual-First Header */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/15 pb-8">
+            <div className="space-y-2">
+              <span className="font-mono text-xs tracking-[0.28em] text-[#10DFE6] uppercase flex items-center gap-2">
+                <Camera size={14} /> VISUAL-FIRST MEMORY ARCHIVE
+              </span>
+              <h1 className="font-display text-5xl sm:text-7xl leading-[0.9]">
+                Frames We <span className="italic text-[#F78C28]">Kept</span>
+              </h1>
+              <p className="font-arabic text-2xl text-[#10DFE6]/75" lang="ar">أرشيف الذكريات والصور</p>
             </div>
-
-            <div className="flex items-center gap-3">
-              <div className="relative min-w-56 flex-1 md:flex-initial">
-                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/50" />
-                <input
-                  type="search"
-                  placeholder="Search archive rolls…"
-                  value={query}
-                  onChange={e => setQuery(e.target.value)}
-                  className="w-full pl-9 pr-3 py-1.5 text-xs bg-[#004652] border border-white/20 text-white placeholder:text-white/40 focus:outline-none focus:border-[#10DFE6]"
-                />
-              </div>
-              <ChronicleStatus availability={avail} />
-            </div>
+            <p className="text-xs sm:text-sm text-white/65 max-w-sm leading-relaxed">
+              Click any photograph to enter fullscreen gallery mode. Filter by mood, behind-the-scenes work, or unscripted days.
+            </p>
           </div>
 
           {avail === 'coming_later' || avail === 'hidden' ? (
-            <SectionPlaceholder availability={avail} sectionName="06 — Archive" />
+            <SectionPlaceholder availability={avail} sectionName="Memory Archive" />
           ) : (
             <>
-              <div className="grid md:grid-cols-2 gap-8">
-                {filtered.map((a, i) => (
-                  <Link
-                    key={a.id}
-                    to={`/archive/${a.slug}`}
-                    className={`group block bg-[#004652]/40 border border-white/15 hover:border-[#10DFE6] transition-all overflow-hidden ${
-                      i === 0 ? 'md:col-span-2' : ''
+              {/* Category Pills */}
+              <div className="flex flex-wrap gap-2">
+                {CATEGORIES.map(cat => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setCategory(cat)}
+                    className={`px-4 py-2 text-xs font-mono uppercase tracking-wider border transition-colors ${
+                      category === cat
+                        ? 'bg-[#F78C28] text-white border-[#F78C28] font-bold'
+                        : 'border-white/20 text-white/75 hover:border-[#10DFE6]'
                     }`}
                   >
-                    <div className={`${i === 0 ? 'aspect-[21/9]' : 'aspect-[16/9]'} bg-[#006071]/35 p-6 md:p-8 flex flex-col justify-between relative overflow-hidden`}>
-                      <img
-                        src={a.cover_media?.signed_url || '/images/02-team-working.jpg'}
-                        alt={a.cover_media?.alt_text || a.title}
-                        className="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:scale-105 group-hover:opacity-75 transition-all duration-700"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#042A33] via-[#042A33]/35 to-transparent" aria-hidden="true" />
-                      <div className="grain-overlay grain-light" aria-hidden="true" />
-                      <div className="relative z-10 flex items-center justify-between">
-                        <span className="archive-index text-[#10DFE6]">ROLL 0{i + 1} · {a.category}</span>
-                        <MapleLeafMotif variant="single" size="xs" opacity={0.65} />
-                      </div>
-                      <div className="relative z-10 space-y-1">
-                        <span className="archive-index text-white/50">{archiveDate(a.album_date)}</span>
-                        <h3 className={`font-display ${i === 0 ? 'text-4xl md:text-5xl' : 'text-3xl'} text-white group-hover:text-[#10DFE6] transition-colors`}>
-                          {a.title}
-                        </h3>
-                      </div>
-                    </div>
-                    <div className="p-5 flex items-center justify-between gap-4 text-xs">
-                      <div>
-                        <p className="text-white/80">{a.description}</p>
-                        <p className="text-white/45 mt-1">{formatDate(a.album_date)}</p>
-                      </div>
-                      <span className="shrink-0 text-[#10DFE6] inline-flex items-center gap-1 font-semibold uppercase tracking-wider">
-                        Open <ArrowUpRight size={13} />
-                      </span>
-                    </div>
-                  </Link>
+                    {cat}
+                  </button>
                 ))}
               </div>
 
-              {avail === 'ongoing' && (
-                <div className="border border-dashed border-white/20 p-10 text-center space-y-2">
-                  <p className="font-display text-2xl text-white/90">More rolls are developing</p>
-                  <p className="text-xs text-white/60 max-w-md mx-auto">
-                    Contributors can upload photos and videos anytime; approved media is curated into private albums here.
-                  </p>
+              {/* Asymmetric Oversized Photography Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
+                {filteredFrames.map((frame, idx) => (
+                  <button
+                    key={frame.id}
+                    type="button"
+                    onClick={() => setLightboxIdx(idx)}
+                    className={`${frame.span} ${frame.aspect} group relative overflow-hidden bg-[#004652] border border-white/15 hover:border-[#10DFE6] text-left transition-all duration-500`}
+                  >
+                    <img
+                      src={frame.src}
+                      alt={frame.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#042A33]/90 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity" />
+
+                    <span className="absolute top-4 right-4 w-9 h-9 bg-[#042A33]/80 border border-white/25 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                      <Expand size={15} />
+                    </span>
+
+                    <div className="absolute bottom-5 left-5 right-5 space-y-1">
+                      <span className="font-mono text-[10px] tracking-[0.22em] text-[#10DFE6] uppercase block">
+                        {frame.category}
+                      </span>
+                      <h2 className="font-display text-2xl md:text-3xl text-white">{frame.title}</h2>
+                      <p className="text-xs text-white/70 line-clamp-1">{frame.caption}</p>
+                    </div>
+                  </button>
+                ))}
+              </div>
+
+              {/* Documentary Photo Rolls & Video Collections */}
+              <div className="pt-10 border-t border-white/15 space-y-6">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs tracking-[0.25em] text-[#F78C28] uppercase flex items-center gap-2">
+                    <Film size={14} /> CURATED PHOTO ROLLS &amp; VIDEO VAULT
+                  </span>
                 </div>
-              )}
+                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                  {DEMO_ALBUMS.map((alb, i) => (
+                    <Link
+                      key={alb.id}
+                      to={`/archive/${alb.slug}`}
+                      className="group bg-[#004652]/40 border border-white/15 hover:border-[#10DFE6] overflow-hidden transition-colors"
+                    >
+                      <div className="aspect-[16/10] relative overflow-hidden">
+                        <img
+                          src={alb.cover_media?.signed_url || '/images/02-team-working.jpg'}
+                          alt={alb.title}
+                          className="w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-500"
+                          loading="lazy"
+                        />
+                        <span className="absolute top-2.5 left-2.5 bg-[#042A33]/85 text-[#10DFE6] font-mono text-[10px] px-2 py-0.5">
+                          ROLL 0{i + 1}
+                        </span>
+                      </div>
+                      <div className="p-4 flex items-center justify-between gap-2">
+                        <div>
+                          <h3 className="font-display text-xl text-white group-hover:text-[#10DFE6] transition-colors">
+                            {alb.title}
+                          </h3>
+                          <p className="font-mono text-[10px] text-white/50">{archiveDate(alb.album_date)}</p>
+                        </div>
+                        <ArrowUpRight size={15} className="text-[#10DFE6] shrink-0" />
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
             </>
           )}
         </div>
-      </div>
+      </section>
+
+      {lightboxIdx !== null && (
+        <MediaLightbox
+          items={lightboxItems}
+          startIndex={lightboxIdx}
+          onClose={() => setLightboxIdx(null)}
+        />
+      )}
     </AppShell>
   )
 }

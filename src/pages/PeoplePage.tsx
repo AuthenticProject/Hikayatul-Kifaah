@@ -1,431 +1,243 @@
 import { useState } from 'react'
-import { AppShell } from '../components/layout/AppShell'
-import { EditorialHero } from '../components/editorial/EditorialHero'
-import { usePeopleDirectory } from '../lib/useChronicleData'
-import type { Member } from '../types/database'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Search, ArrowUpRight, X } from 'lucide-react'
+import { AppShell } from '../components/layout/AppShell'
+import { usePeopleDirectory } from '../lib/useChronicleData'
+import type { Member } from '../types/database'
+import { ArrowUpRight, Search, Sparkles, Users } from 'lucide-react'
 
-const AVATAR_PALETTE = ['#006071', '#C85524', '#13293D', '#D9681E', '#004652', '#042A33']
+const PORTRAIT_ACCENTS = ['#10DFE6', '#F78C28', '#D9681E', '#F2B84B']
 
 export default function PeoplePage() {
   const [query, setQuery] = useState('')
   const [selectedDiv, setSelectedDiv] = useState<string>('all')
-  const [tier, setTier] = useState<'all' | 'executive' | 'cadre'>('all')
-  const [previewMember, setPreviewMember] = useState<Member | null>(null)
+  const [spotlight, setSpotlight] = useState<Member | null>(null)
   const { members, divisions, loading, error } = usePeopleDirectory()
 
   const filtered = members.filter(m => {
-    const matchQ = !query ||
+    const matchQ =
+      !query ||
       m.full_name.toLowerCase().includes(query.toLowerCase()) ||
       m.role_title.toLowerCase().includes(query.toLowerCase()) ||
       (m.quote && m.quote.toLowerCase().includes(query.toLowerCase()))
     const matchD = selectedDiv === 'all' || m.divisions?.some(d => d.slug === selectedDiv)
-    const matchTier = tier === 'all' || (tier === 'executive' ? m.is_featured : !m.is_featured)
-    return matchQ && matchD && matchTier
+    return matchQ && matchD
   })
 
-  const leadMember = filtered[0]
-  const secondaryMembers = filtered.slice(1, 3)
-  const restMembers = filtered.slice(3)
+  const activeMember = spotlight && filtered.some(m => m.id === spotlight.id)
+    ? spotlight
+    : filtered[0] ?? null
 
   return (
     <AppShell>
-      <EditorialHero
-        title="Committee Directory"
-        arabicTitle="أعضاء الهيئة واللجان"
-        badge="KIIFAH · Personnel & Divisions"
-        subtitle="The people, divisions, and leaders dedicating four months of service to KIIFAH."
-        archiveIndex="03 — PEOPLE"
-        accentColor="#F78C28"
-      />
+      {/* ─── CHARACTER SELECTION STAGE ────────────────────────────────────────── */}
+      <section className="bg-[#042A33] text-white min-h-[85vh] relative overflow-hidden">
+        <div className="grain-overlay" aria-hidden="true" />
 
-      <div className="bg-[#F4EFE6] min-h-[65vh] paper-texture relative">
-        <div className="max-w-7xl mx-auto px-6 md:px-12 py-16 space-y-12 relative z-10">
-          {/* ─── DIVISION TABS & SEARCH BAR ─────────────────────────────────────── */}
-          <div className="space-y-6">
-            <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 border-b border-[#111D20]/15 pb-6">
-              {/* Division Filters */}
-              <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 no-scrollbar">
-                <button
-                  onClick={() => setSelectedDiv('all')}
-                  className={`px-3 py-1.5 text-xs archive-index transition-colors ${
-                    selectedDiv === 'all'
-                      ? 'bg-[#C85524] text-white'
-                      : 'bg-white border border-[#DCE3E5] text-[#526266] hover:border-[#C85524]/40'
-                  }`}
-                >
-                  All Divisions ({members.length})
-                </button>
-                {divisions.map(d => {
-                  const count = members.filter(m => m.divisions?.some(dv => dv.slug === d.slug)).length
-                  return (
-                    <button
-                      key={d.slug}
-                      onClick={() => setSelectedDiv(d.slug)}
-                      className={`px-3 py-1.5 text-xs archive-index transition-colors whitespace-nowrap flex items-center gap-1.5 ${
-                        selectedDiv === d.slug
-                          ? 'bg-[#C85524] text-white'
-                          : 'bg-white border border-[#DCE3E5] text-[#526266] hover:border-[#C85524]/40'
-                      }`}
-                    >
-                      <span>{d.name.replace('[DEMO] ', '')}</span>
-                      <span className="opacity-60 text-[9px]">({count})</span>
-                    </button>
-                  )
-                })}
-              </div>
-
-              {/* Search Input */}
-              <div className="relative min-w-64">
-                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#526266]" />
-                <input
-                  type="search"
-                  placeholder="Search member, role, or quote…"
-                  value={query}
-                  onChange={e => setQuery(e.target.value)}
-                  className="w-full pl-9 pr-3 py-1.5 text-xs border border-[#DCE3E5] rounded-none bg-white focus:outline-none focus:border-[#C85524]"
-                />
-              </div>
+        <div className="max-w-7xl mx-auto px-6 md:px-12 py-12 md:py-16 relative z-10 space-y-10">
+          {/* Header */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/15 pb-8">
+            <div className="space-y-2">
+              <span className="font-mono text-xs tracking-[0.28em] text-[#F78C28] uppercase flex items-center gap-2">
+                <Users size={14} /> THE CHARACTERS · COMMITTEE ROSTER
+              </span>
+              <h1 className="font-display text-5xl sm:text-7xl leading-[0.9]">
+                Voices of <span className="italic text-[#10DFE6]">Kifaah</span>
+              </h1>
+              <p className="font-arabic text-2xl text-[#10DFE6]/75" lang="ar">أعضاء الهيئة واللجان</p>
             </div>
 
-            {/* Organizational Hierarchy Tier Filter */}
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="archive-index text-[#526266] mr-1">HIERARCHY:</span>
-              {([
-                { key: 'all', label: 'All Cadre' },
-                { key: 'executive', label: 'Executive Board' },
-                { key: 'cadre', label: 'Division Leads & Members' },
-              ] as const).map(item => (
-                <button
-                  key={item.key}
-                  onClick={() => setTier(item.key)}
-                  className={`px-3 py-1 text-[11px] archive-index transition-colors ${
-                    tier === item.key
-                      ? 'bg-[#006071] text-white'
-                      : 'bg-white/80 border border-[#DCE3E5] text-[#526266] hover:border-[#006071]'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
+            <div className="relative w-full md:w-72">
+              <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/45" />
+              <input
+                type="search"
+                placeholder="Find character, role, or quote…"
+                value={query}
+                onChange={e => setQuery(e.target.value)}
+                className="w-full pl-10 pr-4 py-2.5 text-xs bg-white/5 border border-white/20 text-white placeholder:text-white/40 focus:outline-none focus:border-[#10DFE6]"
+              />
             </div>
           </div>
 
-          {/* ─── ASYMMETRIC PERSONNEL ROSTER ─────────────────────────────────────── */}
+          {/* Division Filter Pills */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
+            <button
+              type="button"
+              onClick={() => setSelectedDiv('all')}
+              className={`px-4 py-2 text-xs font-mono uppercase tracking-wider border transition-colors whitespace-nowrap ${
+                selectedDiv === 'all'
+                  ? 'bg-[#10DFE6] text-[#042A33] border-[#10DFE6] font-bold'
+                  : 'border-white/20 text-white/75 hover:border-[#10DFE6]/50'
+              }`}
+            >
+              All ({members.length})
+            </button>
+            {divisions.map(d => (
+              <button
+                key={d.slug}
+                type="button"
+                onClick={() => setSelectedDiv(d.slug)}
+                className={`px-4 py-2 text-xs font-mono uppercase tracking-wider border transition-colors whitespace-nowrap ${
+                  selectedDiv === d.slug
+                    ? 'bg-[#F78C28] text-white border-[#F78C28] font-bold'
+                    : 'border-white/20 text-white/75 hover:border-[#F78C28]/50'
+                }`}
+              >
+                {d.name.replace('[DEMO] ', '')}
+              </button>
+            ))}
+          </div>
+
           {error ? (
-            <div className="p-6 bg-red-50 border border-red-200 text-red-800 text-sm">
-              Failed to load committee directory: {error}
+            <div className="p-6 bg-red-950/60 border border-red-400/40 text-red-100 text-sm">
+              Failed to load committee characters: {error}
             </div>
           ) : loading ? (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[1, 2, 3].map(n => (
-                <div key={n} className="h-64 bg-white border border-[#DCE3E5] animate-shimmer" />
-              ))}
+            <div className="grid lg:grid-cols-12 gap-8">
+              <div className="lg:col-span-5 h-[480px] bg-white/5 animate-pulse" />
+              <div className="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+                {[1, 2, 3, 4].map(n => <div key={n} className="h-56 bg-white/5 animate-pulse" />)}
+              </div>
             </div>
           ) : filtered.length === 0 ? (
-            <div className="text-center py-20 border border-[#DCE3E5] bg-white">
-              <p className="font-display text-2xl text-[#111D20]">No committee members found</p>
-              <p className="text-xs text-[#526266] mt-1">Try resetting the filter or search query.</p>
+            <div className="p-12 border border-dashed border-white/20 text-center space-y-2">
+              <p className="font-display text-2xl text-white">No characters match this filter</p>
+              <button
+                type="button"
+                onClick={() => { setQuery(''); setSelectedDiv('all') }}
+                className="text-xs font-mono text-[#10DFE6] underline"
+              >
+                Reset roster filter
+              </button>
             </div>
           ) : (
-            <div className="space-y-8">
-              {/* Top Asymmetric Row: 1 Featured Large + 2 Medium */}
-              <div className="grid lg:grid-cols-12 gap-6 items-stretch">
-                {leadMember && (
-                  <motion.div
-                    whileHover={{ y: -3 }}
-                    transition={{ duration: 0.25 }}
-                    className="lg:col-span-6 bg-white border border-[#111D20]/15 hover:border-[#C85524] p-8 md:p-10 flex flex-col justify-between relative transition-colors"
-                  >
-                    <div className="tape" aria-hidden="true" />
-                    <div className="space-y-6">
-                      <div className="flex items-center justify-between">
-                        <span className="archive-index text-[#C85524] font-semibold">CADRE REF 001 · SPOTLIGHT</span>
-                        <span className="stamp text-[#006071]">ACTIVE</span>
+            <div className="grid lg:grid-cols-12 gap-8 items-start">
+              {/* Left — Interactive Character Spotlight Dossier */}
+              {activeMember && (
+                <motion.div
+                  key={activeMember.id}
+                  initial={{ opacity: 0, x: -12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.35 }}
+                  className="lg:col-span-5 lg:sticky lg:top-24 bg-[#004652]/70 border border-[#10DFE6]/35 overflow-hidden shadow-2xl"
+                >
+                  <div className="aspect-[4/5] relative bg-[#042A33] overflow-hidden">
+                    {activeMember.portrait_media?.signed_url ? (
+                      <img
+                        src={activeMember.portrait_media.signed_url}
+                        alt={activeMember.full_name}
+                        className="w-full h-full object-cover object-top"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#006071] to-[#042A33]">
+                        <span className="font-display text-8xl text-[#10DFE6]/80">
+                          {activeMember.full_name.replace('[DEMO] ', '')[0]}
+                        </span>
                       </div>
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#042A33] via-[#042A33]/25 to-transparent" />
+                    <div className="absolute top-4 left-4 flex flex-wrap gap-1.5">
+                      {activeMember.is_featured && (
+                        <span className="px-2.5 py-1 bg-[#F78C28] text-white font-mono text-[10px] uppercase tracking-wider inline-flex items-center gap-1">
+                          <Sparkles size={10} /> Executive
+                        </span>
+                      )}
+                      {activeMember.divisions?.map(d => (
+                        <span key={d.slug} className="px-2.5 py-1 bg-[#042A33]/85 border border-white/20 text-[#10DFE6] font-mono text-[10px] uppercase">
+                          {d.name.replace('[DEMO] ', '')}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="absolute bottom-5 left-6 right-6">
+                      <p className="font-mono text-xs text-[#F78C28] uppercase tracking-widest">{activeMember.role_title}</p>
+                      <h2 className="font-display text-3xl md:text-4xl text-white mt-0.5">
+                        {activeMember.full_name.replace('[DEMO] ', '')}
+                      </h2>
+                    </div>
+                  </div>
 
-                      <div className="flex items-center gap-5">
-                        {leadMember.portrait_media?.signed_url ? (
+                  <div className="p-6 space-y-4">
+                    {activeMember.quote && (
+                      <blockquote className="font-quote text-lg italic text-white/90 border-l-2 border-[#10DFE6] pl-4">
+                        “{activeMember.quote}”
+                      </blockquote>
+                    )}
+                    {activeMember.bio && (
+                      <p className="text-xs text-white/70 leading-relaxed line-clamp-3">{activeMember.bio}</p>
+                    )}
+                    <Link
+                      to={`/people/${activeMember.id}`}
+                      className="inline-flex items-center justify-between w-full px-5 py-3 bg-[#10DFE6] hover:bg-white text-[#042A33] text-xs font-bold uppercase tracking-wider transition-colors"
+                    >
+                      <span>Open Full Character Profile</span>
+                      <ArrowUpRight size={15} />
+                    </Link>
+                  </div>
+                </motion.div>
+              )}
+
+              {/* Right — Expressive Character Portrait Grid */}
+              <div className="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+                {filtered.map((m, idx) => {
+                  const isSelected = activeMember?.id === m.id
+                  const accent = PORTRAIT_ACCENTS[idx % PORTRAIT_ACCENTS.length]
+                  return (
+                    <div
+                      key={m.id}
+                      onMouseEnter={() => setSpotlight(m)}
+                      onClick={() => setSpotlight(m)}
+                      className={`group cursor-pointer border transition-all duration-300 overflow-hidden bg-[#004652]/40 ${
+                        isSelected
+                          ? 'border-[#10DFE6] shadow-[0_0_24px_rgba(16,223,230,0.18)]'
+                          : 'border-white/15 hover:border-white/45'
+                      }`}
+                    >
+                      <div className="aspect-[4/3] relative overflow-hidden bg-[#042A33]">
+                        {m.portrait_media?.signed_url ? (
                           <img
-                            src={leadMember.portrait_media.signed_url}
-                            alt={leadMember.full_name}
-                            className="w-24 h-24 object-cover object-top border border-[#111D20]/15 shrink-0"
+                            src={m.portrait_media.signed_url}
+                            alt={m.full_name}
+                            className="w-full h-full object-cover object-top grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
                             loading="lazy"
                           />
                         ) : (
-                          <div
-                            className="w-24 h-24 text-white flex items-center justify-center font-display text-4xl shrink-0"
-                            style={{ backgroundColor: AVATAR_PALETTE[0] }}
-                          >
-                            {leadMember.full_name.replace('[DEMO] ', '')[0]}
+                          <div className="w-full h-full flex items-center justify-center bg-[#006071]/50">
+                            <span className="font-display text-5xl text-white/70">
+                              {m.full_name.replace('[DEMO] ', '')[0]}
+                            </span>
                           </div>
                         )}
-                        <div className="space-y-1">
-                          <h3 className="font-display text-3xl md:text-4xl text-[#111D20] leading-tight">
-                            <Link to={`/people/${leadMember.id}`} className="hover:text-[#C85524] transition-colors">
-                              {leadMember.full_name}
-                            </Link>
-                          </h3>
-                          {leadMember.arabic_name && (
-                            <p className="font-arabic text-lg text-[#006071]">{leadMember.arabic_name}</p>
-                          )}
-                          <p className="text-xs font-semibold text-[#526266] tracking-wide">{leadMember.role_title}</p>
-                        </div>
-                      </div>
-
-                      {leadMember.quote && (
-                        <blockquote className="font-quote text-2xl text-[#111D20] italic border-l-2 border-[#C85524] pl-5 leading-snug">
-                          “{leadMember.quote}”
-                        </blockquote>
-                      )}
-
-                      {leadMember.bio && (
-                        <p className="text-sm text-[#526266] leading-relaxed">{leadMember.bio}</p>
-                      )}
-                    </div>
-
-                    <div className="pt-6 mt-6 border-t border-[#DCE3E5] flex items-center justify-between text-xs">
-                      <button
-                        onClick={() => setPreviewMember(leadMember)}
-                        className="text-[#526266] hover:text-[#C85524] font-medium"
-                      >
-                        Quick Inspect
-                      </button>
-                      <Link
-                        to={`/people/${leadMember.id}`}
-                        className="text-[#006071] hover:text-[#C85524] font-semibold flex items-center gap-1"
-                      >
-                        Full Profile <ArrowUpRight size={13} />
-                      </Link>
-                    </div>
-                  </motion.div>
-                )}
-
-                {secondaryMembers.length > 0 && (
-                  <div className="lg:col-span-6 grid sm:grid-cols-2 gap-6">
-                    {secondaryMembers.map((m, idx) => (
-                      <motion.div
-                        key={m.id}
-                        whileHover={{ y: -3 }}
-                        transition={{ duration: 0.25 }}
-                        className="bg-white border border-[#111D20]/12 hover:border-[#C85524] p-6 flex flex-col justify-between transition-colors relative"
-                      >
-                        <div className="space-y-4">
-                          <div className="flex items-start justify-between">
-                            <span className="text-[10px] archive-index text-[#526266]">
-                              CADRE REF {String(idx + 2).padStart(3, '0')}
-                            </span>
-                            {m.is_featured && (
-                              <span className="bg-[#006071] text-[#10DFE6] text-[9px] archive-index px-2 py-0.5">
-                                EXECUTIVE
-                              </span>
-                            )}
-                          </div>
-
-                          <div
-                            className="w-16 h-16 text-white flex items-center justify-center font-display text-3xl select-none"
-                            style={{ backgroundColor: AVATAR_PALETTE[(idx + 1) % AVATAR_PALETTE.length] }}
-                          >
-                            {m.full_name.replace('[DEMO] ', '')[0]}
-                          </div>
-
-                          <div className="space-y-1">
-                            <h3 className="font-display text-2xl text-[#111D20] hover:text-[#C85524] transition-colors leading-tight">
-                              <Link to={`/people/${m.id}`}>{m.full_name}</Link>
-                            </h3>
-                            {m.arabic_name && (
-                              <p className="font-arabic text-sm text-[#006071]">{m.arabic_name}</p>
-                            )}
-                            <p className="text-xs font-semibold text-[#526266]">{m.role_title}</p>
-                          </div>
-
-                          {m.quote && (
-                            <p className="font-quote text-base text-[#526266] italic border-l-2 border-[#10DFE6] pl-3 leading-snug">
-                              “{m.quote}”
-                            </p>
-                          )}
-                        </div>
-
-                        <div className="pt-4 mt-5 border-t border-[#DCE3E5] flex items-center justify-between text-xs">
-                          <button
-                            onClick={() => setPreviewMember(m)}
-                            className="text-[#526266] hover:text-[#C85524] text-[11px] font-medium"
-                          >
-                            Quick Inspect
-                          </button>
-                          <Link
-                            to={`/people/${m.id}`}
-                            className="text-[#006071] font-semibold flex items-center gap-1 hover:underline"
-                          >
-                            Profile <ArrowUpRight size={12} />
-                          </Link>
-                        </div>
-                      </motion.div>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* Remaining Cadre */}
-              {restMembers.length > 0 && (
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                  {restMembers.map((m, idx) => (
-                    <motion.div
-                      key={m.id}
-                      whileHover={{ y: -2 }}
-                      transition={{ duration: 0.2 }}
-                      className="group bg-white border border-[#DCE3E5] p-6 flex flex-col justify-between hover:border-[#C85524] transition-all relative overflow-hidden"
-                    >
-                      {m.is_featured && (
-                        <div className="absolute top-0 right-0 bg-[#006071] text-[#10DFE6] text-[9px] archive-index px-2.5 py-0.5">
-                          EXECUTIVE
-                        </div>
-                      )}
-
-                      <div className="space-y-4">
-                        <div className="flex items-start justify-between">
-                          <span className="text-[10px] archive-index text-[#526266]">
-                            CADRE REF {String(idx + 4).padStart(3, '0')}
-                          </span>
-                          <span className="text-[10px] archive-index text-[#10DFE6] bg-[#006071] px-1.5 py-0.5">
-                            ACTIVE
-                          </span>
-                        </div>
-
-                        <div
-                          className="w-16 h-16 text-white flex items-center justify-center font-display text-3xl select-none"
-                          style={{ backgroundColor: AVATAR_PALETTE[(idx + 3) % AVATAR_PALETTE.length] }}
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#042A33] via-transparent to-transparent" />
+                        <span
+                          className="absolute top-3 left-3 font-mono text-[10px] px-2 py-0.5 bg-[#042A33]/80"
+                          style={{ color: accent }}
                         >
-                          {m.full_name.replace('[DEMO] ', '')[0]}
-                        </div>
-
-                        <div className="space-y-1">
-                          <h3 className="font-display text-2xl text-[#111D20] group-hover:text-[#C85524] transition-colors leading-tight">
-                            <Link to={`/people/${m.id}`}>{m.full_name}</Link>
-                          </h3>
-                          {m.arabic_name && (
-                            <p className="font-arabic text-sm text-[#006071]">{m.arabic_name}</p>
-                          )}
-                          <p className="text-xs font-semibold text-[#526266] tracking-wide pt-0.5">
-                            {m.role_title}
-                          </p>
-                        </div>
-
-                        <div className="flex flex-wrap gap-1.5 pt-1">
-                          {m.divisions?.map(d => (
-                            <span key={d.id} className="text-[10px] archive-index px-2 py-0.5 bg-[#F8F8F8] border border-[#DCE3E5] text-[#526266]">
-                              {d.name.replace('[DEMO] ', '')}
-                            </span>
-                          ))}
-                        </div>
-
-                        {m.quote && (
-                          <p className="text-xs text-[#526266] italic border-l-2 border-[#10DFE6] pl-3 leading-relaxed pt-1">
-                            “{m.quote}”
-                          </p>
-                        )}
-                      </div>
-
-                      <div className="pt-4 mt-6 border-t border-[#DCE3E5] flex items-center justify-between text-xs">
-                        <button
-                          onClick={() => setPreviewMember(m)}
-                          className="text-[#526266] hover:text-[#C85524] text-[11px] font-medium"
-                        >
-                          Quick Inspect
-                        </button>
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
                         <Link
                           to={`/people/${m.id}`}
-                          className="text-[#006071] font-semibold flex items-center gap-1 hover:underline"
+                          onClick={e => e.stopPropagation()}
+                          aria-label={`View ${m.full_name}`}
+                          className="absolute top-3 right-3 w-8 h-8 bg-[#042A33]/80 border border-white/20 flex items-center justify-center text-white hover:bg-[#10DFE6] hover:text-[#042A33] transition-colors"
                         >
-                          Full Profile <ArrowUpRight size={12} />
+                          <ArrowUpRight size={14} />
                         </Link>
                       </div>
-                    </motion.div>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
 
-          {/* ─── QUICK INSPECT MODAL / BOTTOM SHEET ──────────────────────────────── */}
-          {previewMember && (
-            <div
-              className="fixed inset-0 z-50 bg-black/60 flex items-end sm:items-center justify-center sm:p-4 backdrop-blur-xs"
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="inspect-title"
-              onClick={() => setPreviewMember(null)}
-            >
-              <div
-                className="bg-white border border-[#DCE3E5] max-w-lg w-full p-8 space-y-6 relative shadow-2xl"
-                onClick={e => e.stopPropagation()}
-              >
-                <button
-                  onClick={() => setPreviewMember(null)}
-                  className="absolute top-4 right-4 text-[#526266] hover:text-[#111D20]"
-                  aria-label="Close"
-                >
-                  <X size={20} />
-                </button>
-
-                <div className="flex items-center gap-4">
-                  <div className="w-16 h-16 bg-[#006071] text-white flex items-center justify-center font-display text-2xl">
-                    {previewMember.full_name.replace('[DEMO] ', '')[0]}
-                  </div>
-                  <div>
-                    <span className="text-[10px] archive-index text-[#C85524] font-bold block">{previewMember.role_title}</span>
-                    <h3 id="inspect-title" className="font-display text-2xl text-[#111D20]">{previewMember.full_name}</h3>
-                    {previewMember.arabic_name && (
-                      <p className="font-arabic text-sm text-[#526266]">{previewMember.arabic_name}</p>
-                    )}
-                  </div>
-                </div>
-
-                <div className="space-y-2 text-sm text-[#526266]">
-                  <p className="font-semibold text-xs text-[#111D20] archive-index">ASSIGNED DIVISIONS</p>
-                  <div className="flex flex-wrap gap-2">
-                    {previewMember.divisions?.map(d => (
-                      <span key={d.id} className="text-xs px-2.5 py-1 bg-[#F8F8F8] border border-[#DCE3E5] text-[#111D20]">
-                        {d.name} {d.arabic_name && `(${d.arabic_name})`}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {previewMember.bio && (
-                  <div className="space-y-1 text-sm text-[#526266]">
-                    <p className="font-semibold text-xs text-[#111D20] archive-index">BIOGRAPHY & CONTRIBUTIONS</p>
-                    <p className="leading-relaxed">{previewMember.bio}</p>
-                  </div>
-                )}
-
-                {previewMember.quote && (
-                  <blockquote className="font-quote border-l-2 border-[#F78C28] pl-4 italic text-lg text-[#111D20]">
-                    “{previewMember.quote}”
-                  </blockquote>
-                )}
-
-                <div className="pt-4 border-t border-[#DCE3E5] flex justify-between items-center">
-                  <Link
-                    to={`/people/${previewMember.id}`}
-                    className="px-4 py-2 bg-[#006071] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#004652] transition-colors"
-                  >
-                    View Full Profile
-                  </Link>
-                  <button
-                    onClick={() => setPreviewMember(null)}
-                    className="text-xs text-[#526266] hover:text-[#111D20]"
-                  >
-                    Close
-                  </button>
-                </div>
+                      <div className="p-4 space-y-1">
+                        <h3 className="font-display text-xl text-white group-hover:text-[#10DFE6] transition-colors">
+                          {m.full_name.replace('[DEMO] ', '')}
+                        </h3>
+                        <p className="font-mono text-[11px] text-white/60 uppercase tracking-wider">{m.role_title}</p>
+                      </div>
+                    </div>
+                  )
+                })}
               </div>
             </div>
           )}
         </div>
-      </div>
+      </section>
     </AppShell>
   )
 }

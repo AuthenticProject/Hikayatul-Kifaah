@@ -24,22 +24,22 @@ export function MobileNav() {
         />
       )}
       {moreOpen && (
-        <div className="fixed bottom-16 inset-x-0 z-50 mx-4 mb-1 rounded-lg border border-[#DCE3E5] bg-[#F8F8F8] shadow-xl p-4 grid grid-cols-3 gap-3">
+        <div className="fixed bottom-16 inset-x-0 z-50 mx-4 mb-1 border border-white/15 bg-[#042A33] text-white shadow-2xl p-4 grid grid-cols-3 gap-2.5">
           {[
-            { to: '/identity',  label: 'Identity' },
-            { to: '/people',    label: 'People' },
-            { to: '/community', label: 'Community' },
-            { to: '/legacy',    label: 'Legacy' },
+            { to: '/achievements', label: 'Achievements' },
+            { to: '/identity',     label: 'Identity' },
+            { to: '/community',    label: 'Memory Wall' },
+            { to: '/legacy',       label: 'Legacy' },
             ...(isEditor ? [{ to: '/admin', label: 'Admin' }] : []),
-            { to: '/submit',    label: 'Submit' },
+            { to: '/submit',       label: 'Submit' },
           ].map(({ to, label }) => (
             <NavLink
               key={to}
               to={to}
               onClick={() => setMoreOpen(false)}
               className={({ isActive }) =>
-                'text-center text-xs py-2 px-1 rounded border transition-colors ' +
-                (isActive ? 'border-[#006071] text-[#006071] bg-[#006071]/5' : 'border-[#DCE3E5] text-[#526266]')
+                'text-center text-xs py-2.5 px-1 border transition-colors ' +
+                (isActive ? 'border-[#10DFE6] text-[#10DFE6] bg-[#10DFE6]/10' : 'border-white/15 text-white/75')
               }
             >
               {label}
@@ -47,7 +47,7 @@ export function MobileNav() {
           ))}
         </div>
       )}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#F8F8F8]/95 backdrop-blur-sm border-t border-[#DCE3E5]" aria-label="Mobile navigation">
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#042A33]/95 backdrop-blur-md border-t border-white/15" aria-label="Mobile navigation">
         <div className="flex items-stretch h-16">
           {PRIMARY.map(({ to, label, Icon }) => (
             <NavLink
@@ -55,7 +55,7 @@ export function MobileNav() {
               to={to}
               className={({ isActive }) =>
                 'flex-1 flex flex-col items-center justify-center gap-0.5 text-[10px] transition-colors ' +
-                (isActive ? 'text-[#006071]' : 'text-[#526266]')
+                (isActive ? 'text-[#10DFE6]' : 'text-white/60')
               }
             >
               <Icon size={20} />
@@ -66,20 +66,20 @@ export function MobileNav() {
             to="/people"
             className={({ isActive }) =>
               'flex-1 flex flex-col items-center justify-center gap-0.5 text-[10px] transition-colors ' +
-              (isActive ? 'text-[#006071]' : 'text-[#526266]')
+              (isActive ? 'text-[#10DFE6]' : 'text-white/60')
             }
           >
             <User size={20} />
-            People
+            Characters
           </NavLink>
           <button
             onClick={() => setMoreOpen(v => !v)}
-            className="flex-1 flex flex-col items-center justify-center gap-0.5 text-[10px] text-[#526266]"
+            className="flex-1 flex flex-col items-center justify-center gap-0.5 text-[10px] text-white/60"
             aria-expanded={moreOpen}
             aria-label="More navigation options"
           >
             <MoreHorizontal size={20} />
-            More
+            Worlds
           </button>
         </div>
       </nav>
