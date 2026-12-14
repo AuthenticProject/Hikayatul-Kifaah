@@ -11,6 +11,7 @@ import {
   Image,
   Settings,
   History,
+  Download,
   Menu,
   X,
 } from 'lucide-react'
@@ -48,18 +49,32 @@ export default function AdminPage() {
         </NavLink>
       ))}
       {isAdmin && (
-        <NavLink
-          to="/admin/settings"
-          onClick={onClick}
-          className={({ isActive }) =>
-            'flex items-center gap-2.5 px-3 py-2 text-sm rounded-sm transition-colors mt-3 border-t border-[#DCE3E5] pt-3 ' +
-            (isActive
-              ? 'bg-[#006071]/10 text-[#006071] font-medium'
-              : 'text-[#526266] hover:bg-[#DCE3E5]/60 hover:text-[#111D20]')
-          }
-        >
-          <Settings size={15} /> Homepage &amp; Settings
-        </NavLink>
+        <>
+          <NavLink
+            to="/admin/export"
+            onClick={onClick}
+            className={({ isActive }) =>
+              'flex items-center gap-2.5 px-3 py-2 text-sm rounded-sm transition-colors mt-3 border-t border-[#DCE3E5] pt-3 ' +
+              (isActive
+                ? 'bg-[#006071]/10 text-[#006071] font-medium'
+                : 'text-[#526266] hover:bg-[#DCE3E5]/60 hover:text-[#111D20]')
+            }
+          >
+            <Download size={15} /> Archive Export
+          </NavLink>
+          <NavLink
+            to="/admin/settings"
+            onClick={onClick}
+            className={({ isActive }) =>
+              'flex items-center gap-2.5 px-3 py-2 text-sm rounded-sm transition-colors ' +
+              (isActive
+                ? 'bg-[#006071]/10 text-[#006071] font-medium'
+                : 'text-[#526266] hover:bg-[#DCE3E5]/60 hover:text-[#111D20]')
+            }
+          >
+            <Settings size={15} /> Homepage &amp; Settings
+          </NavLink>
+        </>
       )}
     </>
   )

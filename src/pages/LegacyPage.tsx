@@ -68,9 +68,12 @@ export default function LegacyPage() {
                   <span className="italic text-[#10DFE6]">Is Yet to Come</span>
                 </h2>
                 <div className="editorial-rule opacity-30" />
-                <blockquote className="font-quote text-xl md:text-2xl italic text-white/80 max-w-lg mx-auto">
-                  "The KIIFAH committee is still active. The final group photograph, video recap, and digital yearbook will open when the journey reaches its closing chapter."
+                <blockquote className="font-quote text-xl md:text-2xl italic text-white/90 max-w-xl mx-auto">
+                  "We came as a team. We struggled as one. And this journey will always be ours."
                 </blockquote>
+                <p className="text-xs text-white/65 max-w-md mx-auto">
+                  The KIIFAH committee is still active. The final group photograph, video montage, personal reflections, and digital yearbook will open when the journey reaches its closing chapter.
+                </p>
                 <p className="font-arabic text-2xl text-[#10DFE6]/70">الإرث · التُّراث</p>
               </div>
             </div>
@@ -214,12 +217,42 @@ export default function LegacyPage() {
               </div>
             </section>
 
-            <section className="text-center py-10">
-              <p className="font-arabic text-[#006071] text-3xl mb-3">حِكَايَةُ كِفَاحٍ</p>
-              <blockquote className="font-quote text-3xl text-[#111D20] italic max-w-xl mx-auto">
-                "Every struggle has a story worth remembering."
-              </blockquote>
-              <p className="text-[#526266] text-xs archive-index mt-3">KIIFAH · DIGITAL YEARBOOK</p>
+            {/* 5. Personal Messages from the Wall */}
+            {memories.length > 0 && (
+              <section className="space-y-6">
+                <div className="flex items-end justify-between border-b border-[#DCE3E5] pb-3">
+                  <div>
+                    <span className="archive-index text-[#006071]">05 · PERSONAL MESSAGES</span>
+                    <h2 className="font-display text-3xl text-[#111D20] mt-1">Words Left Behind</h2>
+                  </div>
+                  <Link to="/community" className="archive-index text-[#006071] inline-flex items-center gap-1 hover:underline">
+                    Memory Wall <ArrowUpRight size={13} />
+                  </Link>
+                </div>
+                <div className="grid md:grid-cols-3 gap-6">
+                  {memories.slice(0, 3).map(mem => (
+                    <div key={mem.id} className="bg-white border border-[#DCE3E5] p-6 space-y-3">
+                      <p className="font-quote italic text-[#111D20] text-lg leading-relaxed">
+                        “{mem.message}”
+                      </p>
+                      <p className="archive-index text-[#006071] text-[10px]">
+                        — {mem.author?.full_name ?? 'Committee Member'}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            <section className="bg-[#042A33] text-white text-center py-16 px-6 relative overflow-hidden">
+              <div className="grain-overlay" aria-hidden="true" />
+              <div className="relative z-10 max-w-2xl mx-auto space-y-4">
+                <p className="font-arabic text-[#10DFE6] text-3xl" lang="ar">حِكَايَةُ كِفَاحٍ</p>
+                <blockquote className="font-quote text-2xl md:text-4xl text-white italic leading-snug">
+                  "We came as a team. We struggled as one. And this journey will always be ours."
+                </blockquote>
+                <p className="text-white/55 text-xs archive-index pt-2">KIIFAH · DIGITAL YEARBOOK · 2026–2027</p>
+              </div>
             </section>
           </div>
         )}

@@ -37,9 +37,9 @@ const CHAPTERS: { key: SectionKey; num: string; title: string; to: string }[] = 
 
 const MARQUEE_ITEMS = [
   'حِكَايَةُ كِفَاحٍ',
-  'HIKAYATU KIFAAH',
-  'LIVING FIELD JOURNAL',
-  'A STORY WORTH REMEMBERING',
+  'NOT JUST A STORY · A JOURNEY WE LIVED',
+  'HIKAYATUL KIFAAH',
+  'INTERACTIVE MEMORY ARCHIVE',
   'COMMITTEE · 2026–2027',
   'ACTIVE MANDATE',
 ]
@@ -129,7 +129,15 @@ export default function DashboardPage() {
               </div>
 
               {/* Monumental display type */}
-              <div className="space-y-1">
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                className="space-y-2"
+              >
+                <span className="archive-index text-[#F78C28] tracking-[0.28em] block">
+                  NOT JUST A STORY · A JOURNEY WE LIVED
+                </span>
                 <h1 className="font-display leading-[0.88] tracking-tight">
                   <span className="block text-[clamp(3.5rem,10vw,7.5rem)] text-white">
                     Hikayatul
@@ -139,38 +147,50 @@ export default function DashboardPage() {
                   </span>
                 </h1>
                 {/* Arabic identity beneath */}
-                <p className="font-arabic text-2xl sm:text-3xl text-[#10DFE6]/70 mt-2">
+                <p className="font-arabic text-2xl sm:text-3xl text-[#10DFE6]/75 mt-2" lang="ar">
                   حِكَايَةُ كِفَاحٍ
                 </p>
-              </div>
+              </motion.div>
 
-              {/* TNanti pull quote */}
-              <blockquote className="font-quote text-xl sm:text-2xl text-white/85 max-w-xl leading-snug italic border-l-2 border-[#F78C28] pl-5">
-                "Every struggle has a story worth remembering."
-              </blockquote>
+              {/* Editorial statement */}
+              <motion.blockquote
+                initial={{ opacity: 0, x: -12 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                className="font-quote text-xl sm:text-2xl text-white/90 max-w-xl leading-snug italic border-l-2 border-[#F78C28] pl-5"
+              >
+                "Not just a story. A journey we lived — every late night, every quiet victory, every bond forged in struggle."
+              </motion.blockquote>
 
-              <p className="text-sm text-white/60 max-w-lg leading-relaxed">
+              <p className="text-sm text-white/65 max-w-lg leading-relaxed">
                 Welcome,{' '}
                 <strong className="text-white font-medium">{profile?.full_name}</strong>
-                . This is the living digital exhibition of the KIIFAH committee — documenting moments as they happen, before they become memory.
+                . Step inside the living digital world of the KIIFAH committee — an interactive archive of our people, chapters, milestones, and shared memories.
               </p>
 
-              {/* CTAs */}
-              <div className="flex flex-wrap items-center gap-4 pt-1">
+              {/* Distinctive ENTER THE JOURNEY interaction */}
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <Link
+                  to="/journey"
+                  className="group relative inline-flex items-center gap-3 px-7 py-3.5 bg-[#10DFE6] hover:bg-white text-[#042A33] text-xs font-bold tracking-[0.2em] uppercase transition-all duration-300 hover:scale-[1.02] shadow-[0_0_24px_rgba(16,223,230,0.25)]"
+                >
+                  <span>ENTER THE JOURNEY</span>
+                  <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
                 <a
                   href="#chronicle-journey"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#10DFE6] hover:bg-white text-[#042A33] text-xs font-bold tracking-wider uppercase transition-all hover:scale-[1.02]"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 border border-white/25 hover:border-[#10DFE6] text-white/85 hover:text-[#10DFE6] text-xs font-semibold tracking-wider uppercase transition-colors"
                 >
-                  <span>Explore the Chronicle</span>
+                  <span>Explore Chapters</span>
                   <ChevronDown size={14} />
                 </a>
                 {isContributor && !st.archive_mode && (
                   <Link
                     to="/submit"
-                    className="inline-flex items-center gap-2 px-6 py-3 bg-[#F78C28] hover:bg-[#D9681E] text-white text-xs font-bold tracking-wider uppercase transition-all hover:scale-[1.02]"
+                    className="inline-flex items-center gap-2 px-5 py-3.5 bg-[#F78C28] hover:bg-[#D9681E] text-white text-xs font-bold tracking-wider uppercase transition-all"
                   >
                     <Upload size={14} />
-                    <span>Submit a Moment</span>
+                    <span>Submit Moment</span>
                   </Link>
                 )}
               </div>

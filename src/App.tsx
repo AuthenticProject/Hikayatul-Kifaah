@@ -19,6 +19,7 @@ const ArchivePage = lazy(() => import('./pages/ArchivePage'))
 const AlbumPage = lazy(() => import('./pages/AlbumPage'))
 const CommunityPage = lazy(() => import('./pages/CommunityPage'))
 const LegacyPage = lazy(() => import('./pages/LegacyPage'))
+const AchievementsPage = lazy(() => import('./pages/AchievementsPage'))
 const SubmitPage = lazy(() => import('./pages/SubmitPage'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 const ForbiddenPage = lazy(() => import('./pages/ForbiddenPage'))
@@ -32,6 +33,7 @@ const AdminDivisions = lazy(() => import('./pages/admin/AdminDivisions'))
 const AdminMedia = lazy(() => import('./pages/admin/AdminMedia'))
 const AdminSettings = lazy(() => import('./pages/admin/AdminSettings'))
 const AdminAuditLog = lazy(() => import('./pages/admin/AdminAuditLog'))
+const AdminExport = lazy(() => import('./pages/admin/AdminExport'))
 
 function RouteFallback() {
   return (
@@ -66,6 +68,7 @@ export default function App() {
               <Route path="/archive" element={<ArchivePage />} />
               <Route path="/archive/:album" element={<AlbumPage />} />
               <Route path="/community" element={<CommunityPage />} />
+              <Route path="/achievements" element={<AchievementsPage />} />
               <Route path="/legacy" element={<LegacyPage />} />
               <Route path="/submit" element={<SubmitPage />} />
               <Route path="/admin" element={<RequireRole roles={['super_admin', 'admin', 'editor']}><AdminPage /></RequireRole>}>
@@ -76,6 +79,7 @@ export default function App() {
                 <Route path="divisions" element={<AdminDivisions />} />
                 <Route path="media" element={<AdminMedia />} />
                 <Route path="audit-log" element={<AdminAuditLog />} />
+                <Route path="export" element={<RequireRole roles={['super_admin', 'admin']}><AdminExport /></RequireRole>} />
                 <Route path="settings" element={<RequireRole roles={['super_admin', 'admin']}><AdminSettings /></RequireRole>} />
               </Route>
             </Route>

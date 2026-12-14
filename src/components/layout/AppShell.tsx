@@ -6,6 +6,7 @@ import { DemoBanner } from './DemoBanner'
 import { CustomCursor } from '../ui/CustomCursor'
 import { KifaahPreloader } from '../ui/KifaahPreloader'
 import { PageTransition } from '../ui/PageTransition'
+import { BackToTop } from '../ui/BackToTop'
 import { useAuth } from '../../contexts/AuthContext'
 
 interface Props { children: ReactNode }
@@ -164,7 +165,10 @@ export function AppShell({ children }: Props) {
                 <span className="archive-index text-[#F2B84B] block">Committee Specification</span>
                 <p>Active Mandate: 2026 – 2027</p>
                 <p>Design System: KIIFAH Brand Pack</p>
-                <p className="font-mono text-[10px] text-white/30 pt-2">SECURE · AUTHENTICATED · LIVING</p>
+                <p className="font-mono text-[10px] text-white/30 pt-2 group cursor-default" title="2026–2027 Committee Edition">
+                  <span className="group-hover:hidden">SECURE · AUTHENTICATED · LIVING</span>
+                  <span className="hidden group-hover:inline text-[#10DFE6]">v2026 · KIIFAH · NOT JUST A STORY, A JOURNEY WE LIVED</span>
+                </p>
               </div>
             </div>
 
@@ -178,6 +182,7 @@ export function AppShell({ children }: Props) {
         </footer>
 
         <MobileNav />
+        <BackToTop />
       </div>
     </>
   )
