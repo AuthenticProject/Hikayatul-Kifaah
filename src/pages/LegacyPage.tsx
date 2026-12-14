@@ -56,7 +56,7 @@ export default function LegacyPage() {
 
               <div className="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none" aria-hidden="true">
                 <svg width="400" height="400" viewBox="0 0 100 100" fill="#10DFE6">
-                  <path d="M50 2 L60 14 L74 8 L67 23 L82 20 L78 36 L93 38 L84 52 L98 60 L80 62 L84 76 L68 70 L63 85 L50 76 L37 85 L32 70 L16 76 L20 62 L2 60 L16 52 L7 38 L22 36 L18 20 L33 23 L26 8 L40 14 Z"/>
+                  <path d="M50 2 L60 14 L74 8 L67 23 L82 20 L78 36 L93 38 L84 52 L98 60 L80 62 L84 76 L68 70 L63 85 L50 76 L37 85 L32 70 L16 76 L20 62 L2 60 L16 52 L7 38 L22 36 L18 20 L33 23 L26 8 L40 14 Z" />
                 </svg>
               </div>
 
@@ -103,7 +103,7 @@ export default function LegacyPage() {
             <div className="grid md:grid-cols-3 gap-6 pt-4">
               {[
                 { label: 'Group Photograph', desc: 'The final gathering, captured before goodbye.', icon: '📸' },
-                { label: 'Recap Video',      desc: 'A moving summary of the full committee journey.',  icon: '🎞' },
+                { label: 'Recap Video', desc: 'A moving summary of the full committee journey.', icon: '🎞' },
                 { label: 'Digital Yearbook', desc: 'Portraits, statistics, and words from every member.', icon: '📖' },
               ].map(item => (
                 <div key={item.label} className="border border-dashed border-[#DCE3E5] p-6 text-center space-y-3">
