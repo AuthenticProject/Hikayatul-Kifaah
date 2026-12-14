@@ -193,6 +193,42 @@ export default function ArchivePage() {
                 ))}
               </div>
 
+              {/* Horizontal Image Sequence — The Unfolding Reel */}
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[11px] tracking-[0.25em] text-[#10DFE6] uppercase">
+                    HORIZONTAL SEQUENCE · SCROLL REEL →
+                  </span>
+                  <span className="font-mono text-[10px] text-white/45">
+                    {filteredFrames.length} FRAMES
+                  </span>
+                </div>
+                <div className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory no-scrollbar">
+                  {filteredFrames.map((frame, idx) => (
+                    <button
+                      key={`reel-${frame.id}`}
+                      type="button"
+                      onClick={() => setLightboxIdx(idx)}
+                      className="snap-start shrink-0 w-[78vw] sm:w-[380px] aspect-[16/10] relative overflow-hidden border border-white/20 hover:border-[#F78C28] group text-left transition-colors"
+                    >
+                      <img
+                        src={frame.src}
+                        alt={frame.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#042A33]/90 via-transparent to-transparent" />
+                      <span className="absolute top-3 left-3 font-mono text-[10px] bg-[#042A33]/85 text-[#F78C28] px-2 py-0.5">
+                        #{String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <div className="absolute bottom-3 left-4 right-4">
+                        <p className="font-display text-xl text-white">{frame.title}</p>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               {/* Asymmetric Oversized Photography Grid */}
               <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
                 {filteredFrames.map((frame, idx) => (

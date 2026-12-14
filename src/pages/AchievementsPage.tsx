@@ -36,6 +36,22 @@ const TIER_STYLES: Record<AchievementItem['tier'], string> = {
   Legendary: 'border-[#D9681E]/50 text-[#D9681E] bg-[#D9681E]/10',
 }
 
+function ArtifactEmblem({ tier, unlocked }: { tier: AchievementItem['tier']; unlocked: boolean }) {
+  const stroke = unlocked ? (tier === 'Milestone' || tier === 'Legendary' ? '#F78C28' : '#10DFE6') : '#526266'
+  return (
+    <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true" className="shrink-0">
+      <polygon points="18,2 33,11 33,25 18,34 3,25 3,11" stroke={stroke} strokeWidth="1.4" fill="rgba(4,42,51,0.75)" />
+      {tier === 'Legendary' ? (
+        <polygon points="18,7 25,18 18,29 11,18" stroke={stroke} strokeWidth="1.2" fill={unlocked ? 'rgba(247,140,40,0.22)' : 'none'} />
+      ) : tier === 'Collective' ? (
+        <circle cx="18" cy="18" r="6" stroke={stroke} strokeWidth="1.2" fill={unlocked ? 'rgba(16,223,230,0.18)' : 'none'} />
+      ) : (
+        <rect x="12" y="12" width="12" height="12" transform="rotate(45 18 18)" stroke={stroke} strokeWidth="1.2" />
+      )}
+    </svg>
+  )
+}
+
 export default function AchievementsPage() {
   const { members, divisions } = usePeopleDirectory()
   const { data: activities } = useActivities(false)
@@ -265,11 +281,14 @@ export default function AchievementsPage() {
                         <p className="font-arabic text-base text-[#10DFE6]" lang="ar">{item.arabic}</p>
                         <h3 className="font-display text-2xl text-white leading-tight">{item.title}</h3>
                       </div>
-                      {item.unlocked ? (
-                        <CheckCircle2 size={20} className="text-[#10DFE6] shrink-0" />
-                      ) : (
-                        <Clock size={20} className="text-[#F78C28] shrink-0" />
-                      )}
+                      <div className="flex items-center gap-2 shrink-0">
+                        <ArtifactEmblem tier={item.tier} unlocked={item.unlocked} />
+                        {item.unlocked ? (
+                          <CheckCircle2 size={18} className="text-[#10DFE6]" />
+                        ) : (
+                          <Clock size={18} className="text-[#F78C28]" />
+                        )}
+                      </div>
                     </div>
                   </div>
 

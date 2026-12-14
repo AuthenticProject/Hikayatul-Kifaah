@@ -78,7 +78,29 @@ export default function LegacyPage() {
               </div>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-6">
+            {/* Floating Memory Constellation */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {[
+                { src: '/images/01-committee-gathering.jpg', label: '01 · Together' },
+                { src: '/images/04-bts-preparation.jpg', label: '02 · Late Nights' },
+                { src: '/images/06-candid-laughter.jpg', label: '03 · Laughter' },
+                { src: '/images/09-stage-preparation.jpg', label: '04 · Stage Ready' },
+              ].map((orb, idx) => (
+                <div
+                  key={orb.label}
+                  className={`relative aspect-[4/3] overflow-hidden border border-[#006071]/25 bg-[#042A33] ${
+                    idx % 2 === 1 ? 'md:translate-y-4' : ''
+                  }`}
+                >
+                  <img src={orb.src} alt={orb.label} className="w-full h-full object-cover opacity-80 hover:scale-105 transition-transform duration-700" loading="lazy" />
+                  <span className="absolute bottom-2 left-2 bg-[#042A33]/85 text-[#10DFE6] font-mono text-[10px] px-2 py-0.5">
+                    {orb.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-6 pt-4">
               {[
                 { label: 'Group Photograph', desc: 'The final gathering, captured before goodbye.', icon: '📸' },
                 { label: 'Recap Video',      desc: 'A moving summary of the full committee journey.',  icon: '🎞' },
@@ -229,7 +251,29 @@ export default function LegacyPage() {
                     Memory Wall <ArrowUpRight size={13} />
                   </Link>
                 </div>
-                <div className="grid md:grid-cols-3 gap-6">
+                {/* Floating Memory Constellation */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {[
+                { src: '/images/01-committee-gathering.jpg', label: '01 · Together' },
+                { src: '/images/04-bts-preparation.jpg', label: '02 · Late Nights' },
+                { src: '/images/06-candid-laughter.jpg', label: '03 · Laughter' },
+                { src: '/images/09-stage-preparation.jpg', label: '04 · Stage Ready' },
+              ].map((orb, idx) => (
+                <div
+                  key={orb.label}
+                  className={`relative aspect-[4/3] overflow-hidden border border-[#006071]/25 bg-[#042A33] ${
+                    idx % 2 === 1 ? 'md:translate-y-4' : ''
+                  }`}
+                >
+                  <img src={orb.src} alt={orb.label} className="w-full h-full object-cover opacity-80 hover:scale-105 transition-transform duration-700" loading="lazy" />
+                  <span className="absolute bottom-2 left-2 bg-[#042A33]/85 text-[#10DFE6] font-mono text-[10px] px-2 py-0.5">
+                    {orb.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-6 pt-4">
                   {memories.slice(0, 3).map(mem => (
                     <div key={mem.id} className="bg-white border border-[#DCE3E5] p-6 space-y-3">
                       <p className="font-quote italic text-[#111D20] text-lg leading-relaxed">
